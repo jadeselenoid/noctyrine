@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOCTYRINE</title>
+<meta name="description" content="NOCTYRINE, A Novel by Vaneshia.">
+<meta name="theme-color" content="#0e0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23861a20%22/%3E%3Crect x=%2240%22 y=%228%22 width=%2214%22 height=%2228%22 fill=%22%23e9e3d2%22/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CrimsonPro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="v-cover" class="view" aria-label="Cover">
+  <img class="circle" src="img/circle.svg" alt="" aria-hidden="true">
+  <img class="trinket drag candle c1" src="img/candle.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="trinket drag candle c2" src="img/candle.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="trinket drag mask" src="img/mask.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="trinket drag ring" src="img/ring.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="trinket drag wide-only notebook" src="img/notebook.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="trinket drag wide-only knife" src="img/knife.svg" alt="" aria-hidden="true" draggable="false">
+  <img class="crack" src="img/crack.png" alt="" aria-hidden="true">
+  <div class="ctape drag ct1" aria-hidden="true"><span></span></div>
+  <div class="ctape drag ct2" aria-hidden="true"><span></span></div>
+  <div class="cover-main">
+    <div class="fold">
+      <div class="grid-sheet" aria-hidden="true"></div>
+      <button class="redfolder" id="redfolder" aria-label="Open the case file">
+        <span class="rf-tab" aria-hidden="true"><span>Case file</span></span>
+        <span class="rf-body">
+          <span class="rf-title">Noctyrine</span>
+          <span class="rf-by">A Novel by Vaneshia</span>
+          <span class="rf-emblem" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button class="torn" id="open-note"><i class="tape"></i><span class="hand">Open file</span></button>
+      <button class="torn torn-bm" id="open-bm"><i class="tape"></i><i class="ribbon" aria-hidden="true"></i><span class="hand">Open bookmark</span></button>
+    </div>
+    <div class="cover-actions">
+      <button class="player music-btn" aria-label="Sound of the Night">
+        <span class="vinyl" aria-hidden="true"><i></i></span>
+        <span class="pl-text"><span class="pl-title">Sound of the Night</span><span class="pl-state">Paused</span></span>
+      </button>
+      <button class="slip" id="cover-settings">Settings</button>
+    </div>
+  </div>
+  <h1 class="sr">NOCTYRINE, A Novel by Vaneshia</h1>
+</section>
+
+<section id="v-list" class="view" aria-label="Case index" hidden>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-go="cover">‹ Cover</button>
+    <span class="tab tab-title">Case index</span>
+    <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
+    <button class="tab" data-open="settings">Settings</button>
+  </nav>
+  <div class="spread">
+    <div class="leaf leaf-l">
+      <div class="ledger">
+        <i class="clip" aria-hidden="true"></i>
+        <h2 class="ledger-head">Case index</h2>
+        <div class="ledger-cols" aria-hidden="true"><span>No.</span><span>Title</span><span>Time</span></div>
+        <ol class="rows" id="rows"></ol>
+      </div>
+    </div>
+    <div class="leaf leaf-r">
+      <img class="coffee" src="img/coffee.png" alt="" aria-hidden="true">
+      <div class="idcard" id="idcard">
+        <i class="clip clip-r" aria-hidden="true"></i>
+        <div class="id-top"><span class="id-no" id="id-no"></span></div>
+        <div class="id-body">
+          <div class="id-print"><img src="img/fingerprint.png" alt=""></div>
+          <dl class="id-fields">
+            <div><dt>File</dt><dd id="id-label"></dd></div>
+            <div><dt>Title</dt><dd id="id-title" lang="id"></dd></div>
+            <div><dt>Est. read</dt><dd id="id-min"></dd></div>
+            <div><dt>Status</dt><dd id="id-status"></dd></div>
+          </dl>
+        </div>
+        <div class="id-stamp" id="id-stamp"></div>
+        <div class="id-actions"><button class="open-btn" id="id-open">Open this file ›</button><button class="open-btn ghost" id="id-mark" hidden>Go to bookmark</button></div>
+      </div>
+      <div class="props" aria-hidden="true">
+        <div class="news drag"><i class="tape"></i><p class="news-head" lang="id">SIAPA PEWARIS VALMONT? DEWAN DIREKSI DIKABARKAN RAGUKAN CUCU SULUNG.</p><i class="news-cols"></i></div>
+        <div class="letter drag"><p lang="id"><b>SELAMAT!</b> Anda dinyatakan <b>DITERIMA</b> di Program Studi Ilmu Hukum, Fakultas Hukum, Universitas Ardhapura.</p></div>
+        <img class="prop drag cloth" src="img/cloth.svg" alt="" draggable="false">
+        <img class="prop drag knife2" src="img/knife.svg" alt="" draggable="false">
+        <img class="prop drag bowl" src="img/bowl.svg" alt="" draggable="false">
+      </div>
+    </div>
+  </div>
+  <div class="sheetbar" id="sheetbar" hidden>
+    <i class="ribbon" aria-hidden="true"></i>
+    <div class="sb-info"><span class="t-small">Bookmark</span><strong id="sb-title" lang="id"></strong></div>
+    <button class="open-btn" id="sb-open">Go ›</button>
+  </div>
+</section>
+
+<section id="v-read" class="view" aria-label="Reading" hidden>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-go="files">‹ Index</button>
+    <span class="tab tab-title" id="read-title"></span>
+    <button class="tab mark-btn" aria-pressed="false">Bookmark</button>
+    <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
+    <button class="tab" data-open="settings">Settings</button>
+  </nav>
+  <div class="margin-props" aria-hidden="true">
+    <img class="prop drag mp-candle" src="img/candle.svg" alt="" draggable="false">
+    <img class="prop drag mp-bowl" src="img/bowl.svg" alt="" draggable="false">
+    <img class="prop drag mp-notebook" src="img/notebook.svg" alt="" draggable="false">
+    <img class="prop drag mp-ring" src="img/ring.svg" alt="" draggable="false">
+  </div>
+  <div class="frame" id="frame">
+    <div class="under u1" aria-hidden="true"></div>
+    <div class="under u2" aria-hidden="true"></div>
+    <article class="sheet" id="sheet" lang="id"></article>
+    <i class="ribbon sheet-ribbon" id="sheet-ribbon" hidden aria-hidden="true"></i>
+    <i class="clip clip-sheet" aria-hidden="true"></i>
+    <span class="file-tab" id="file-tab"></span>
+  </div>
+  <footer class="pager">
+    <button class="pg" id="pg-prev">‹ Back</button>
+    <span class="pg-count" id="pg-count"></span>
+    <button class="pg" id="pg-next">Next ›</button>
+  </footer>
+  <div class="readbar"><i id="read-progress"></i></div>
+</section>
+
+<section id="v-box" class="view" aria-label="Typewriter mode" hidden>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-go="files">‹ Index</button>
+    <span class="tab tab-title" id="box-title"></span>
+    <button class="tab mark-btn" aria-pressed="false">Bookmark</button>
+    <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
+    <button class="tab" data-open="settings">Settings</button>
+  </nav>
+  <div class="stage">
+    <div class="pinned" id="pinned" aria-hidden="true"></div>
+    <div class="strip" id="box">
+      <div class="strip-text" id="box-text" lang="id" aria-live="polite"></div>
+      <div class="strip-foot">
+        <button class="pg" id="box-prev">‹ Back</button>
+        <span class="pg-count" id="box-count"></span>
+        <button class="pg" id="box-next">Next ›</button>
+      </div>
+    </div>
+  </div>
+  <div class="readbar"><i id="box-progress"></i></div>
+</section>
+
+<div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="set-h">
+  <div class="form">
+    <i class="clip" aria-hidden="true"></i>
+    <h2 id="set-h">Reader settings</h2>
+    <p class="t-small">Circle one per line.</p>
+    <div class="frow"><span>Reading mode</span>
+      <div class="opts" data-key="mode"><button data-v="sheet">Sheets</button><button data-v="scroll">Scroll</button><button data-v="box">Typewriter</button></div></div>
+    <div class="frow"><span>Text size</span>
+      <div class="opts" data-key="size"><button data-v="s">S</button><button data-v="m">M</button><button data-v="l">L</button><button data-v="xl">XL</button></div></div>
+    <div class="frow"><span>Paper</span>
+      <div class="opts" data-key="paper"><button data-v="auto">Match device</button><button data-v="old">Aged</button><button data-v="night">Night</button></div></div>
+    <div class="frow"><span>Typing speed</span>
+      <div class="opts" data-key="speed"><button data-v="slow">Slow</button><button data-v="mid">Normal</button><button data-v="fast">Fast</button><button data-v="off">Instant</button></div></div>
+    <div class="frow"><span>Sound of the Night</span>
+      <div class="opts" data-key="music"><button data-v="on">On</button><button data-v="off">Off</button></div>
+      <label class="vol">Volume <input type="range" id="volume" min="0" max="100" step="5"></label></div>
+    <div class="frow"><span>Sound effects</span>
+      <div class="opts" data-key="sfx"><button data-v="on">On</button><button data-v="off">Off</button></div></div>
+    <button class="open-btn" id="set-close">Done</button>
+  </div>
+</div>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<audio id="bgm" src="noctyrine.mp3" loop preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
