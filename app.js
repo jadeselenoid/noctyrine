@@ -482,7 +482,7 @@
     el.innerHTML = `<h3 lang="id">${esc(sp.name)}</h3>
       ${sp.reaper ? `<p class="t-small">Reaper: ${esc(sp.reaper)}</p>` : ''}
       <p class="d-from">${fromLine(sp.from)}</p>
-      <p>${esc(sp.note)}</p>
+      <p lang="id">${esc(sp.note)}</p>
       <button class="open-btn" data-ch="${sp.from}">Open this file ›</button>`;
     const b = el.querySelector('[data-ch]');
     if (b) b.onclick = () => { sfx.key(); openChapter(b.dataset.ch, resumeAt(b.dataset.ch)); };
@@ -507,7 +507,7 @@
     const on = opened(it.from), no = `No. ${pad(i + 1)}`;
     if (!on) return `<div class="ev"><div class="card locked"><span class="bag"><span class="ev-no">${no}</span><span class="redact"></span><span class="qm">?</span><span class="ev-from">Not logged</span></span></div></div>`;
     const body = `<span class="ev-no">${no}</span><span class="ev-name" lang="id">${esc(it.name)}</span><span class="ev-from">${fromLine(it.from)}</span>`;
-    const back = `<span class="hand">${esc(it.note)}</span><span class="ev-open" data-ch="${it.from}">Open this file ›</span>`;
+    const back = `<span class="hand" lang="id">${esc(it.note)}</span><span class="ev-open" data-ch="${it.from}">Open this file ›</span>`;
     if (ENV.indexOf(it.art) >= 0) {
       return `<div class="ev flat"><div class="card env" data-ev="${it.id}"><span class="letter">${back}</span><span class="pocket">${body}</span><i class="flap"></i><i class="seal"></i><button class="hit" aria-expanded="false"><span class="sr">${esc(it.name)}</span></button></div></div>`;
     }
