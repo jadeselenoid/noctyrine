@@ -53,11 +53,18 @@
   <nav class="tabs" aria-label="Navigation">
     <button class="tab" data-go="cover">‹ Cover</button>
     <span class="tab tab-title">Case index</span>
+    <button class="tab" data-go="map">Map</button>
+    <button class="tab" data-go="evid">Evidence</button>
     <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
     <button class="tab" data-open="settings">Settings</button>
+    <span class="tab maskmeter" id="mm-list"></span>
   </nav>
   <div class="spread">
     <div class="leaf leaf-l">
+      <div class="dossier-links">
+        <button class="slip" data-go="map">Map of the case</button>
+        <button class="slip" data-go="evid">Evidence</button>
+      </div>
       <div class="ledger">
         <i class="clip" aria-hidden="true"></i>
         <h2 class="ledger-head">Case index</h2>
@@ -105,6 +112,7 @@
     <button class="tab mark-btn" aria-pressed="false">Bookmark</button>
     <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
     <button class="tab" data-open="settings">Settings</button>
+    <span class="tab maskmeter"></span>
   </nav>
   <div class="margin-props" aria-hidden="true">
     <img class="prop drag mp-candle" src="img/candle.svg" alt="" draggable="false">
@@ -135,6 +143,7 @@
     <button class="tab mark-btn" aria-pressed="false">Bookmark</button>
     <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
     <button class="tab" data-open="settings">Settings</button>
+    <span class="tab maskmeter"></span>
   </nav>
   <div class="stage">
     <div class="pinned" id="pinned" aria-hidden="true"></div>
@@ -148,6 +157,70 @@
     </div>
   </div>
   <div class="readbar"><i id="box-progress"></i></div>
+</section>
+
+<section id="v-map" class="view" aria-label="Map" hidden>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-go="files">‹ Index</button>
+    <span class="tab tab-title">Map</span>
+    <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
+    <button class="tab" data-open="settings">Settings</button>
+    <span class="tab maskmeter" id="mm-map"></span>
+  </nav>
+  <div class="ftabs">
+    <button class="ftab" data-go="map">Map</button>
+    <button class="ftab" data-go="evid">Evidence</button>
+  </div>
+  <div class="dossier">
+    <div class="d-head">
+      <p class="f-org">Noctyrine - case file<span class="f-no">No. 01</span></p>
+      <h2>Map of the case</h2>
+      <div class="f-meta">
+        <span><b>Section</b><i>Locations</i></span>
+        <span><b>Opened</b><i id="map-count"></i></span>
+        <span><b>Region</b><i id="map-world-name">Ardhapura</i></span>
+      </div>
+      <p class="t-small">Locations open as you read the files they appear in.</p>
+      <div class="d-tools">
+        <div class="segs" id="map-world" role="group" aria-label="World">
+          <button data-v="atas" aria-pressed="true">Ardhapura</button>
+          <button data-v="bawah" aria-pressed="false">Nekhara</button>
+        </div>
+        <button class="chip" id="map-extras" aria-pressed="false">Reaper regions</button>
+      </div>
+      <i class="f-stamp">Case file</i>
+    </div>
+    <div class="mapwrap"><div class="mapsheet" id="mapsheet"></div></div>
+    <div class="dnote" id="map-note" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="v-evid" class="view" aria-label="Evidence" hidden>
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-go="files">‹ Index</button>
+    <span class="tab tab-title">Evidence</span>
+    <button class="tab music-btn" aria-label="Sound of the Night"><i class="disc"></i><span class="mlabel">Music</span></button>
+    <button class="tab" data-open="settings">Settings</button>
+    <span class="tab maskmeter" id="mm-evid"></span>
+  </nav>
+  <div class="ftabs">
+    <button class="ftab" data-go="map">Map</button>
+    <button class="ftab" data-go="evid">Evidence</button>
+  </div>
+  <div class="dossier">
+    <div class="d-head">
+      <p class="f-org">Noctyrine - case file<span class="f-no">No. 02</span></p>
+      <h2>Evidence index</h2>
+      <div class="f-meta">
+        <span><b>Section</b><i>Exhibits</i></span>
+        <span><b>Logged</b><i id="evid-count"></i></span>
+        <span><b>Handling</b><i>Do not tamper</i></span>
+      </div>
+      <p class="t-small">Collected from the files you have opened. Tap a card to turn it over, tap an envelope to open it.</p>
+      <i class="f-stamp red">Evidence</i>
+    </div>
+    <div class="evgrid" id="evgrid"></div>
+  </div>
 </section>
 
 <div class="modal" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="set-h">

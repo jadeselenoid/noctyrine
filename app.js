@@ -76,7 +76,7 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1700);
   };
 
-  const views = ['v-cover', 'v-list', 'v-read', 'v-box'];
+  const views = ['v-cover', 'v-list', 'v-read', 'v-box', 'v-map', 'v-evid'];
   const show = id => {
     views.forEach(v => { const el = $(v); el.hidden = v !== id; el.classList.remove('in'); });
     if (!reduced()) { void $(id).offsetWidth; $(id).classList.add('in'); }
@@ -112,7 +112,7 @@
     if (bm && byId(bm.id)) {
       const c = byId(bm.id);
       bar.hidden = false;
-      $('sb-title').textContent = c.label + (c.title ? ' · ' + c.title : '');
+      $('sb-title').textContent = c.label + (c.title ? ' - ' + c.title : '');
     } else bar.hidden = true;
   };
 
@@ -139,7 +139,7 @@
     if (it[0] === 'hr') return `<hr data-i="${i}">`;
     return `<blockquote data-i="${i}">${it[1].map(l => `<p>${inline(l)}</p>`).join('')}</blockquote>`;
   }).join('');
-  const headHTML = c => `<div class="s-head" lang="en"><span>File ${pad(idxOf(c.id) + 1)}</span><span>About ${c.min} min</span></div>
+  const headHTML = c => `${sceneHTML(c)}<div class="s-head" lang="en"><span>File ${pad(idxOf(c.id) + 1)}</span><span>About ${c.min} min</span></div>
     <p class="s-lbl" lang="en">${esc(c.label)}</p><h2${c.title ? '' : ' lang="en"'}>${inline(nameOf(c))}</h2>`;
   const endHTML = c => {
     const next = book.chapters[idxOf(c.id) + 1];
@@ -157,7 +157,7 @@
     pos[chapter.id] = i;
     save('pos', pos);
     const f = Math.max(prog[chapter.id] || 0, frac);
-    if (f !== prog[chapter.id]) { prog[chapter.id] = f; save('prog', prog); }
+    if (f !== prog[chapter.id]) { prog[chapter.id] = f; save('prog', prog); maskUI(); }
   };
   let savedT;
   const autosave = (i, frac) => {
@@ -280,7 +280,7 @@
     markUI();
   }, { passive: true });
 
-  const chromeTitle = c => c.label + (c.title ? ' · ' + c.title : '');
+  const chromeTitle = c => c.label + (c.title ? ' - ' + c.title : '');
   const renderRead = (c, anchor) => {
     const sheet = $('sheet');
     $('read-title').textContent = chromeTitle(c);
@@ -392,7 +392,13 @@
     await veil(() => {
       chapter = null; cols = null; finishTyping();
       $('sheet-ribbon').hidden = true;
-      if (to === 'files') {
+      if (to === 'map' || to === 'evid') {
+        const h = to === 'map' ? '#map' : '#evidence';
+        if (location.hash !== h) history.pushState(null, '', h);
+        if (to === 'map') { renderMap(); show('v-map'); } else { renderEvid(); show('v-evid'); }
+        scrollTo(0, 0);
+        document.title = (to === 'map' ? 'Map of the case' : 'Evidence') + ' · NOCTYRINE';
+      } else if (to === 'files') {
         if (location.hash !== '#files') history.pushState(null, '', '#files');
         renderList(); show('v-list');
         const r = picked && $('r-' + picked);
@@ -407,11 +413,145 @@
   };
 
   const route = () => {
+    if (!book) return;
     const h = location.hash.slice(1);
     if (h && byId(h)) { if (!chapter || chapter.id !== h) openChapter(h, resumeAt(h)); }
+    else if (h === 'map') { if (current !== 'v-map') nav('map'); }
+    else if (h === 'evidence') { if (current !== 'v-evid') nav('evid'); }
     else if (h === 'files') { if (current !== 'v-list') nav('files'); }
     else if (current !== 'v-cover') nav('cover');
   };
+
+  let dossier = null, mapWorld = 'atas', mapExtras = false, mapPick = null;
+
+  const opened = id => id in pos || (prog[id] || 0) > 0;
+  const sceneHTML = c => {
+    const sc = dossier && dossier.scenes && dossier.scenes[c.id];
+    return sc ? `<div class="scene" style="--scene:url(img/scenes/${sc}.svg)" aria-hidden="true"></div>` : '';
+  };
+
+  const maskSVG = `<svg viewBox="0 0 40 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="mk-half mk-l"><path d="M20 3C12 3 6 10 6 21c0 15 7 30 14 30"/><path d="M9 22c2-3 6-3 8 0-2 3-6 3-8 0z"/></g><g class="mk-half mk-r"><path d="M20 3c8 0 14 7 14 18 0 15-7 30-14 30"/><path d="M23 22c2-3 6-3 8 0-2 3-6 3-8 0z"/></g><g class="mk-cracks" stroke-width="1.1"><path d="M20 3v10"/><path d="M20 13l-5 7"/><path d="M15 20l3 9"/><path d="M18 29l-6 6"/><path d="M20 13l6 6"/><path d="M26 19l-3 10"/><path d="M23 29l7 5"/><path d="M18 29l2 13"/></g></svg>`;
+  const maskUI = () => {
+    if (!book) return;
+    const total = book.chapters.length;
+    const done = book.chapters.filter(c => (prog[c.id] || 0) >= .98).length;
+    const k = done ? Math.max(1, Math.round(done / total * 8)) : 0;
+    document.querySelectorAll('.maskmeter').forEach(m => {
+      if (!m.firstChild) m.innerHTML = maskSVG;
+      m.dataset.cracks = String(k);
+      m.classList.toggle('broken', done === total && total > 0);
+      m.title = `${done} of ${total} files closed`;
+      m.setAttribute('aria-label', m.title);
+    });
+  };
+
+  const ASSET = { mask: 'mask', notebook: 'notebook', knife: 'knife', ring: 'ring', candle: 'candle', bowl: 'bowl', cloth: 'cloth' };
+  const ICON = {
+    stain: '<path d="M30 52c-6-16 4-30 18-30s26 12 22 28-12 22-22 22-14-8-18-20z"/><path d="M58 76c6 2 8 8 4 12s-12 2-12-4 4-8 8-8z"/>',
+    paper: '<path d="M24 14h40l14 14v58H24z"/><path d="M64 14v14h14"/><path d="M34 44h34M34 56h34M34 68h22"/>',
+    salt: '<path d="M18 74c12-8 26-12 32-12s20 4 32 12"/><path d="M26 80c8-5 18-8 24-8s16 3 24 8"/><path d="M50 62V30"/><path d="M42 30h16l-4-12h-8z"/><path d="M34 48l6 6M66 48l-6 6"/>',
+    wheel: '<circle cx="50" cy="52" r="28"/><circle cx="50" cy="52" r="9"/><path d="M50 24v12M50 68v12M22 52h12M66 52h12M30 32l9 9M70 32l-9 9M30 72l9-9M70 72l-9-9"/>',
+    mirror: '<rect x="26" y="14" width="48" height="60" rx="4"/><rect x="33" y="21" width="34" height="46"/><path d="M38 64l22-38M50 64l16-28"/><path d="M34 82h32"/>',
+    sigil: '<circle cx="50" cy="50" r="30"/><path d="M50 20l26 45H24z"/><path d="M50 50l20-12M50 50l-22 8M50 50v24"/><circle cx="78" cy="30" r="3"/>',
+    silver: '<ellipse cx="50" cy="56" rx="32" ry="14"/><path d="M18 56c0 10 14 18 32 18s32-8 32-18"/><path d="M34 50c8-4 24-4 32 0"/><path d="M44 30c4-6 10-6 14 0s-2 10 2 14"/>',
+    locket: '<circle cx="50" cy="60" r="20"/><path d="M50 40V30M38 26c4-8 20-8 24 0"/><path d="M42 54l8 8 10-12"/>',
+    kettle: '<path d="M28 78c-4-18 2-32 22-32s26 14 22 32z"/><path d="M72 58c8 0 12 6 10 12s-8 8-12 6"/><path d="M40 46l-4-10h28l-4 10"/><path d="M46 36V26h8v10"/><path d="M24 82h52"/>',
+    folder: '<path d="M18 30h26l8 10h30v46H18z"/><path d="M18 46h74"/><path d="M34 62h28M34 72h20"/>',
+    thread: '<path d="M26 18c0 18 14 22 14 36S26 70 26 86"/><path d="M50 18c0 18 14 22 14 36s-14 16-14 32"/><path d="M74 18c0 18 8 22 8 36"/>',
+    plate: '<ellipse cx="50" cy="66" rx="34" ry="12"/><path d="M16 66c0 8 16 14 34 14s34-6 34-14"/><path d="M22 60c0-16 12-28 28-28s28 12 28 28"/><path d="M50 32v-8"/>',
+    box: '<path d="M20 36h60v48H20z"/><path d="M20 36l12-14h36l12 14"/><path d="M50 22v62"/><path d="M34 56h10M60 56h10"/>'
+  };
+  const ENV = ['paper', 'folder'];
+  const artHTML = a => ASSET[a]
+    ? `<span class="art" style="--art:url(img/${ASSET[a]}.svg)"></span>`
+    : `<span class="art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[a] || ICON.paper}</svg></span>`;
+
+  const spotOf = id => dossier && (dossier.places.find(x => x.id === id) || (dossier.regions || []).find(x => x.id === id));
+  const fromLine = id => { const c = byId(id); return c ? esc(c.label) + (c.title ? ' - ' + esc(c.title) : '') : ''; };
+
+  const mapPinHTML = sp => {
+    const on = opened(sp.from), reg = !!sp.reaper || sp.id.indexOf('w-') === 0;
+    return `<button class="pin${reg ? ' reg' : ''}${on ? '' : ' off'}${mapPick === sp.id ? ' sel' : ''}" style="left:${sp.x}%;top:${sp.y}%" data-pin="${sp.id}" aria-label="${on ? esc(sp.name) : 'Locked'}"><i></i><span lang="id">${on ? esc(sp.name) : '?'}</span></button>`;
+  };
+  const renderMapNote = () => {
+    const el = $('map-note'), sp = mapPick && spotOf(mapPick);
+    if (!sp || !opened(sp.from)) {
+      el.innerHTML = '<p class="t-small">Pick a mark on the map.</p>';
+      return;
+    }
+    el.innerHTML = `<h3 lang="id">${esc(sp.name)}</h3>
+      ${sp.reaper ? `<p class="t-small">Reaper: ${esc(sp.reaper)}</p>` : ''}
+      <p class="d-from">${fromLine(sp.from)}</p>
+      <p>${esc(sp.note)}</p>
+      <button class="open-btn" data-ch="${sp.from}">Open this file ›</button>`;
+    const b = el.querySelector('[data-ch]');
+    if (b) b.onclick = () => { sfx.key(); openChapter(b.dataset.ch, resumeAt(b.dataset.ch)); };
+  };
+  const renderMap = () => {
+    if (!dossier) { toast('Could not load the map'); return; }
+    const places = dossier.places.filter(x => x.world === mapWorld);
+    const regions = mapWorld === 'atas' && mapExtras ? (dossier.regions || []) : [];
+    const sheet = $('mapsheet');
+    sheet.dataset.world = mapWorld;
+    sheet.innerHTML = regions.map(mapPinHTML).join('') + places.map(mapPinHTML).join('');
+    $('map-count').textContent = `${places.filter(x => opened(x.from)).length} of ${places.length}`;
+    $('map-world-name').textContent = mapWorld === 'atas' ? 'Ardhapura' : 'Nekhara';
+    document.querySelectorAll('#map-world button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === mapWorld)));
+    $('map-extras').setAttribute('aria-pressed', String(mapExtras));
+    $('map-extras').hidden = mapWorld !== 'atas';
+    if (mapPick && !spotOf(mapPick)) mapPick = null;
+    renderMapNote();
+  };
+
+  const evCard = (it, i) => {
+    const on = opened(it.from), no = `No. ${pad(i + 1)}`;
+    if (!on) return `<div class="ev"><div class="card locked"><span class="bag"><span class="ev-no">${no}</span><span class="redact"></span><span class="qm">?</span><span class="ev-from">Not logged</span></span></div></div>`;
+    const body = `<span class="ev-no">${no}</span><span class="ev-name" lang="id">${esc(it.name)}</span><span class="ev-from">${fromLine(it.from)}</span>`;
+    const back = `<span class="hand">${esc(it.note)}</span><span class="ev-open" data-ch="${it.from}">Open this file ›</span>`;
+    if (ENV.indexOf(it.art) >= 0) {
+      return `<div class="ev flat"><div class="card env" data-ev="${it.id}"><span class="letter">${back}</span><span class="pocket">${body}</span><i class="flap"></i><i class="seal"></i><button class="hit" aria-expanded="false"><span class="sr">${esc(it.name)}</span></button></div></div>`;
+    }
+    return `<div class="ev"><button class="card flip" data-ev="${it.id}" aria-pressed="false"><span class="face front">${artHTML(it.art)}${body}</span><span class="face back">${back}</span></button></div>`;
+  };
+  const renderEvid = () => {
+    if (!dossier) { toast('Could not load the evidence'); return; }
+    const list = dossier.evidence;
+    $('evgrid').innerHTML = list.map(evCard).join('');
+    $('evid-count').textContent = `${list.filter(it => opened(it.from)).length} of ${list.length}`;
+  };
+
+  $('mapsheet').addEventListener('click', e => {
+    const b = e.target.closest('[data-pin]');
+    if (!b) return;
+    const sp = spotOf(b.dataset.pin);
+    if (!sp) return;
+    if (!opened(sp.from)) { sfx.tick(); toast('Not open yet'); return; }
+    sfx.key();
+    mapPick = sp.id;
+    renderMap();
+    if (!wide()) $('map-note').scrollIntoView({ block: 'nearest' });
+  });
+  $('map-world').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    sfx.key();
+    mapWorld = b.dataset.v;
+    mapPick = null;
+    renderMap();
+  });
+  $('map-extras').addEventListener('click', () => { sfx.key(); mapExtras = !mapExtras; renderMap(); });
+  $('evgrid').addEventListener('click', e => {
+    const o = e.target.closest('.ev-open');
+    if (o) { e.stopPropagation(); sfx.key(); openChapter(o.dataset.ch, resumeAt(o.dataset.ch)); return; }
+    const b = e.target.closest('[data-ev]');
+    if (!b) return;
+    const card = b.closest('.card'), env = card.classList.contains('env');
+    const flag = env ? card.querySelector('.hit') : b, key = env ? 'aria-expanded' : 'aria-pressed';
+    const next = flag.getAttribute(key) !== 'true';
+    flag.setAttribute(key, String(next));
+    card.classList.toggle('on', next);
+    sfx.paper();
+  });
 
   const openSettings = () => { $('settings').hidden = false; $('set-close').focus(); };
   const closeSettings = () => { $('settings').hidden = true; };
@@ -549,9 +689,14 @@
   addEventListener('popstate', route);
 
   applySet();
-  fetch('data/index.json').then(r => r.json()).then(b => {
+  Promise.all([
+    fetch('data/index.json').then(r => r.json()),
+    fetch('data/dossier.json').then(r => r.json()).catch(() => null)
+  ]).then(([b, d]) => {
     book = b;
+    dossier = d;
     renderCover();
+    maskUI();
     show('v-cover');
     route();
   }).catch(() => { toast('Could not load the case files'); });
