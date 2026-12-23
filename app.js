@@ -33,7 +33,6 @@
     ambient: 45,
     sfx: 'on',
     motion: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on',
-    unlock: 'off',
   };
   let set = Object.assign({}, base, load('game', {}));
   const keep = {};
@@ -55,10 +54,6 @@
   const full = c => (c.title ? `${c.label} - ${c.title}` : c.label);
   const done = id => (keep.prog[id] || 0) >= 0.98;
   const begun = id => id in keep.pos || (keep.prog[id] || 0) > 0;
-  const unlocked = id => {
-    const i = idx(id);
-    return i === 0 || set.unlock === 'on' || begun(id) || done(chapters[i - 1].id);
-  };
   const doneCount = () => chapters.filter(c => done(c.id)).length;
   const reached = x => done(x.from) || (keep.reach[x.from] ?? -1) >= x.at;
   const has = e => !!keep.got[e.id];
@@ -69,8 +64,7 @@
     for (const [k, v] of story.stages[id] || []) if (k <= i) s = v;
     return s;
   };
-  const current = () =>
-    keep.last && byId(keep.last) && unlocked(keep.last) ? keep.last : (chapters.filter(c => begun(c.id)).pop() || chapters[0]).id;
+  const current = () => (keep.last && byId(keep.last) ? keep.last : (chapters.filter(c => begun(c.id)).pop() || chapters[0]).id);
   const started = () => chapters.some(c => begun(c.id));
 
   const I = {
@@ -443,19 +437,29 @@
       b.classList.toggle('sel', i === menuSel);
       if (focus && i === menuSel) b.focus();
     });
+  const openTome = go => {
+    const t = $('tome');
+    if (t.classList.contains('open')) return;
+    if (set.motion !== 'on' || !t.offsetParent) return go();
+    t.classList.add('open');
+    fx.paper();
+    setTimeout(() => {
+      if (view === 'title' && t.classList.contains('open')) go();
+    }, 1150);
+  };
   const openTitle = () =>
     veil(() => {
       leave();
       setHash('');
       document.title = 'NOCTYRINE';
-      setScene('title');
+      setScene('delima');
       const items = menuItems();
       menuSel = 0;
       $('menu').innerHTML = items.map(m => `<button class="m-item">${m[0]}<small>${esc(m[1])}</small></button>`).join('');
       [...$('menu').children].forEach((b, i) => {
         b.onclick = () => {
           fx.ok();
-          items[i][2]();
+          i ? items[i][2]() : openTome(items[0][2]);
         };
         b.onpointerenter = e => {
           if (e.pointerType === 'mouse' && menuSel !== i) {
@@ -470,13 +474,15 @@
         };
       });
       paintMenu();
-      $('epigraph').innerHTML = `"${esc(story.quote.text)}"<span lang="en">${esc(story.quote.from)}</span>`;
+      $('tome').classList.remove('open');
+      $('tome').setAttribute('aria-label', started() ? 'Continue reading' : 'Start reading');
+      $('tome').onclick = () => openTome(items[0][2]);
       const s = $('lastsave');
       s.hidden = !started();
       if (started()) {
         const c = byId(current());
         s.innerHTML = `<span class="eyebrow">Last read</span><strong lang="id">${esc(nameOf(c))}</strong>${esc(c.label)}<div class="bar"><i style="width:${total() * 100}%"></i></div><small>Story progress ${Math.round(total() * 100)}%</small>`;
-        s.onclick = () => openChapter(c.id, keep.pos[c.id] || 0);
+        s.onclick = () => openTome(items[0][2]);
       }
       show('title');
     });
@@ -539,14 +545,13 @@
     if ($('go-bm'))
       $('go-bm').onclick = () => {
         fx.ok();
-        openChapter(keep.bm.id, keep.bm.i, true);
+        openChapter(keep.bm.id, keep.bm.i);
       };
     const cur = current();
     $('chlist').innerHTML = chapters
       .map(c => {
-        const u = unlocked(c.id),
-          p = Math.round((keep.prog[c.id] || 0) * 100);
-        return `<button class="row${u ? '' : ' off'}" data-id="${c.id}">${done(c.id) ? dia('full') : c.id === cur && begun(c.id) ? dia('now') : begun(c.id) ? dia('half') : dia()}<span><strong${c.title ? ' lang="id"' : ''}>${esc(nameOf(c))}</strong><small>${c.title ? esc(c.label) + ' - ' : ''}${c.min} min</small></span><em>${done(c.id) ? 'Completed' : !u ? 'Locked' : begun(c.id) ? p + '%' : 'Unlocked'}</em></button>`;
+        const p = Math.round((keep.prog[c.id] || 0) * 100);
+        return `<button class="row" data-id="${c.id}" style="--p:${p}%">${done(c.id) ? dia('full') : c.id === cur && begun(c.id) ? dia('now') : begun(c.id) ? dia('half') : dia()}<span><strong${c.title ? ' lang="id"' : ''}>${esc(nameOf(c))}</strong><small>${c.title ? esc(c.label) + ' - ' : ''}${c.min} min</small></span><em>${done(c.id) ? 'Completed' : begun(c.id) ? p + '%' : 'Unread'}</em></button>`;
       })
       .join('');
     $('chlist')
@@ -558,7 +563,7 @@
           chDetail();
           sheet(true);
         };
-        b.ondblclick = () => unlocked(b.dataset.id) && openChapter(b.dataset.id, keep.pos[b.dataset.id] || 0);
+        b.ondblclick = () => openChapter(b.dataset.id, keep.pos[b.dataset.id] || 0);
       });
     chDetail();
     const rs = h.querySelector('#chlist .sel'),
@@ -571,14 +576,12 @@
   };
   const chDetail = () => {
     const c = byId(chSel),
-      u = unlocked(c.id),
       ev = dossier.evidence.filter(e => e.from === c.id),
       pl = dossier.places.filter(p => p.from === c.id),
       scn = sceneAt(c.id, 0);
     document.querySelectorAll('#chlist .row').forEach(r => r.classList.toggle('sel', r.dataset.id === chSel));
     if (wide()) setScene(scn);
-    const st = done(c.id) ? 'Completed' : begun(c.id) ? 'In progress' : u ? 'Unlocked' : 'Locked',
-      prev = chapters[idx(c.id) - 1];
+    const st = done(c.id) ? 'Completed' : begun(c.id) ? 'In progress' : 'Unread';
     $('chd').innerHTML = panel(
       scn,
       c.title ? esc(c.label) : 'Noctyrine',
@@ -586,7 +589,7 @@
       <dl class="stats"><div><dt>Status</dt><dd>${st}</dd></div><div><dt>Est. read</dt><dd>${c.min} min</dd></div><div><dt>Progress</dt><dd>${Math.round((keep.prog[c.id] || 0) * 100)}%</dd></div></dl>
       ${ev.length ? `<p class="eyebrow">Evidence here</p><div class="slots mini">${ev.map(e => slot(e)).join('')}</div>` : ''}
       ${pl.length ? `<p class="sub">Locations: ${pl.filter(reached).length} of ${pl.length} discovered</p>` : ''}
-      <div class="d-act">${u ? `<button class="btn gold" data-go>${done(c.id) ? 'Read again' : begun(c.id) ? 'Resume' : 'Start reading'}</button>${begun(c.id) && !done(c.id) ? '<button class="btn" data-re>Start from the beginning</button>' : ''}` : `<button class="btn" disabled>Locked</button><p class="sub">Complete ${esc(prev.label)} to open this chapter.</p>`}</div>`,
+      <div class="d-act"><button class="btn gold" data-go>${done(c.id) ? 'Read again' : begun(c.id) ? 'Resume' : 'Start reading'}</button>${begun(c.id) && !done(c.id) ? '<button class="btn" data-re>Start from the beginning</button>' : ''}</div>`,
     );
     const d = $('chd');
     wirePanel(d);
@@ -651,7 +654,7 @@
       fx.ok();
       inspect(e.id);
     };
-    el.querySelector('[data-go]').onclick = () => openChapter(e.from, e.at, true);
+    el.querySelector('[data-go]').onclick = () => openChapter(e.from, e.at);
   };
   const inspect = id => {
     const e = dossier.evidence.find(x => x.id === id),
@@ -968,7 +971,7 @@
     wirePanel(el);
     el.querySelector('[data-go]').onclick = () => {
       fx.ok();
-      openChapter(p.from, p.at, true);
+      openChapter(p.from, p.at);
     };
     el.querySelectorAll('[data-e]').forEach(b => (b.onclick = () => inspect(b.dataset.e)));
   };
@@ -1034,7 +1037,6 @@
     ['sfx', 'Sound effects', 'tog', 'Typewriter keys, turning pages, seals and found items.'],
     ['Display'],
     ['motion', 'Motion', 'tog', 'Embers, rain, drifting scenes and page turns. Turn it off if movement bothers you.'],
-    ['unlock', 'Open every chapter', 'tog', 'Read the chapters in any order.'],
   ];
   let setSel = 'mode';
   const pageSettings = () => {
@@ -1144,7 +1146,6 @@
         ambient: 'pinus',
         sfx: 'delima',
         motion: 'pesisir',
-        unlock: 'sidang',
       };
     $('sd').innerHTML = panel(
       art[setSel],
@@ -1425,7 +1426,7 @@
       const ev = dossier.evidence.filter(e => e.from === chapter.id),
         n = chapters[idx(chapter.id) + 1];
       cardTitle(
-        `<span class="eyebrow" lang="en">${n ? 'Chapter complete' : 'The end'}</span><strong>${esc(nameOf(byId(chapter.id)))}</strong><div class="rule"><b></b></div>${ev.length ? `<div class="loot">${ev.map(e => slot(e)).join('')}<small lang="en">Evidence from this chapter</small></div>` : ''}<div class="d-row" lang="en">${n ? '<button class="btn gold" data-n>Next chapter</button>' : ''}<button class="btn" data-h>Chapter index</button></div>`,
+        `<span class="eyebrow" lang="en">${n ? 'Chapter complete' : 'The end'}</span><strong>${esc(nameOf(byId(chapter.id)))}</strong><div class="rule"><b></b></div>${ev.length ? `<div class="loot">${ev.map(e => slot(e)).join('')}<small lang="en">Evidence from this chapter</small></div>` : ''}<div class="d-row" lang="en">${n ? '<button class="btn red" data-n>Next chapter</button>' : ''}<button class="btn" data-h>Chapter index</button></div>`,
       );
       const t = $('card-title');
       t.querySelectorAll('[data-e]').forEach(
@@ -1508,7 +1509,7 @@
       })
       .join(
         '',
-      )}<div class="ibox" lang="en" data-i="${c.items.length}" data-end><em>${n ? 'End of the chapter' : 'The end'}</em>${n ? `<button data-n>Next: ${esc(full(n))}</button>` : ''}<button data-h>Chapter index</button></div>`;
+      )}<div class="fin" lang="en" data-i="${c.items.length}" data-end><div class="rule"><b></b></div><em>${n ? 'End of the chapter' : 'The end'}</em>${n ? `<span class="fin-next"><small>${n.title ? esc(n.label) : 'Up next'}</small><strong${n.title ? ' lang="id"' : ''}>${esc(nameOf(n))}</strong></span><button class="btn red" data-n>Next chapter</button>` : ''}<button class="btn" data-h>Chapter index</button></div>`;
   };
   const wirePaper = () => {
     const p = $('paper');
@@ -1572,6 +1573,7 @@
     cols.style.transform = `translateX(${-page * pw}px)`;
     $('pg-count').textContent = `${page + 1} / ${pages}`;
     $('pg-prev').disabled = page === 0;
+    $('pg-next').classList.toggle('red', page === pages - 1);
     $('pg-next').textContent = page === pages - 1 ? (chapters[idx(chapter.id) + 1] ? 'Next chapter' : 'Finish') : 'Next';
     let last = 0;
     for (const el of cols.querySelectorAll('[data-i]')) {
@@ -1660,11 +1662,7 @@
     $('paper').innerHTML = '';
     $('stage').className = 'stage';
   };
-  const openChapter = async (id, i = 0, jump) => {
-    if (!unlocked(id) && !(jump && begun(id))) {
-      toast('Locked', `Complete ${esc(chapters[idx(id) - 1].label)} first`);
-      return openHub('chapters');
-    }
+  const openChapter = async (id, i = 0) => {
     let c;
     try {
       c = await getChapter(id);
@@ -1705,9 +1703,6 @@
           hold = null;
           layout(i);
           holdPage();
-          document.fonts.ready.then(() => {
-            if (cols && chapter === c) relayout();
-          });
         } else {
           const el = i && p.querySelector(`[data-i="${i}"]`);
           if (el) p.scrollTop = el.offsetTop - 20;
@@ -1743,7 +1738,7 @@
       set.mode = l[(l.indexOf(set.mode) + 1) % 3];
       applySet();
       closeModal();
-      openChapter(id, Math.min(i, chapter.items.length - 1), true).then(pause);
+      openChapter(id, Math.min(i, chapter.items.length - 1)).then(pause);
     });
   };
   const logBox = () => {
@@ -1895,6 +1890,9 @@
       if (view !== 'hub' || tab !== t) openHub(t);
     } else if (view !== 'title') openTitle();
   };
+  document.fonts.addEventListener('loadingdone', () => {
+    if (cols && chapter) relayout();
+  });
   addEventListener('popstate', route);
 
   const migrate = () => {

@@ -17,9 +17,10 @@ Every path is relative, so it also works in a repository subfolder. To try it on
 | --- | --- |
 | `data/index.json` | Chapter order, titles and reading time |
 | `data/bab-1.json` and the others | The manuscript, one file per chapter |
-| `data/story.json` | Title quote, background changes, sound per place |
+| `data/story.json` | Background changes, sound per place |
 | `data/dossier.json` | Evidence, map locations, reaper regions, map labels, opening scene of each chapter |
 | `img/bg/` | Scene backgrounds, 1440 x 810 |
+| `img/cover.webp` | Picture on the cover of the floating book |
 | `img/items/` | Evidence pictures, 480 x 480 |
 | `img/map-ardhapura.webp`, `img/map-nekhara.webp` | The two maps |
 | `noctyrine.mp3` | Music |
