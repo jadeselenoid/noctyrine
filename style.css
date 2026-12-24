@@ -3033,3 +3033,35 @@ html:not(.motion) * {
   -webkit-mask-image: linear-gradient(#000 80%, transparent 99%);
   mask-image: linear-gradient(#000 80%, transparent 99%);
 }
+
+/* ---- Sigil and light behind a portrait ---- */
+.cs-sym {
+  position: absolute;
+  left: 50%;
+  top: 38cqh;
+  width: min(88cqw, 80cqh);
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0.62;
+  pointer-events: none;
+}
+.cs-sym .sg-dots {
+  transform-origin: 0 0;
+}
+.motion .cs-sym .sg-dots {
+  animation: sgspin 140s linear infinite;
+}
+@keyframes sgspin {
+  to {
+    rotate: 360deg;
+  }
+}
+.cs-art.has-sym::before {
+  background:
+    radial-gradient(ellipse 40% 30% at 50% 30%, rgba(214, 150, 66, 0.36), transparent 70%),
+    radial-gradient(ellipse 34% 46% at 18% 46%, rgba(196, 120, 44, 0.22), transparent 72%),
+    radial-gradient(ellipse 46% 7% at 50% 97%, rgba(0, 0, 0, 0.5), transparent 75%);
+}
+.cs-art.has-sym .cs-fig img {
+  filter: drop-shadow(0 0 1px rgba(255, 214, 150, 0.35)) drop-shadow(0 14px 30px rgba(0, 0, 0, 0.6));
+}

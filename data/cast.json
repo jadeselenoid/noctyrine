@@ -14,7 +14,9 @@
    "hx": 0.474,
    "tag": "Isabelle",
    "c": 0.02,
-   "hd": 0.22
+   "hd": 0.22,
+   "sym": "nephtys",
+   "lit": "img/cast/lit/isabelle.webp"
   },
   {
    "id": "nephtys",
@@ -31,7 +33,9 @@
    "of": "isabelle",
    "tag": "Nephtys",
    "c": 0.03,
-   "hd": 0.2
+   "hd": 0.2,
+   "sym": "nephtys",
+   "lit": "img/cast/lit/nephtys.webp"
   },
   {
    "id": "ravenna",
@@ -47,7 +51,9 @@
    "hx": 0.449,
    "tag": "Ravenna",
    "c": 0.12,
-   "hd": 0.21
+   "hd": 0.21,
+   "sym": "scales",
+   "lit": "img/cast/lit/ravenna.webp"
   },
   {
    "id": "vharrein",
@@ -64,7 +70,9 @@
    "of": "ravenna",
    "tag": "Vharrein",
    "c": 0.1,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "scythe",
+   "lit": "img/cast/lit/vharrein.webp"
   },
   {
    "id": "morvaine",
@@ -79,7 +87,9 @@
    ],
    "hx": 0.429,
    "c": 0.01,
-   "hd": 0.2
+   "hd": 0.2,
+   "sym": "dusk",
+   "lit": "img/cast/lit/morvaine.webp"
   },
   {
    "id": "grevil",
@@ -94,7 +104,9 @@
    ],
    "hx": 0.464,
    "c": 0.01,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "crown",
+   "lit": "img/cast/lit/grevil.webp"
   },
   {
    "id": "theron",
@@ -109,7 +121,9 @@
    ],
    "hx": 0.528,
    "c": 0.01,
-   "hd": 0.18
+   "hd": 0.18,
+   "sym": "scroll",
+   "lit": "img/cast/lit/theron.webp"
   },
   {
    "id": "corwin",
@@ -124,7 +138,9 @@
    ],
    "hx": 0.505,
    "c": 0.02,
-   "hd": 0.2
+   "hd": 0.2,
+   "sym": "glyph",
+   "lit": "img/cast/lit/corwin.webp"
   },
   {
    "id": "alderic",
@@ -139,7 +155,9 @@
    ],
    "hx": 0.538,
    "c": 0.02,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "arch",
+   "lit": "img/cast/lit/alderic.webp"
   },
   {
    "id": "sevrin",
@@ -153,7 +171,9 @@
     "Separuh dirinya tidak ada—bukan hancur dan bukan terpotong, melainkan tidak selesai, seperti gambar yang garisnya berhenti di tengah dan tidak pernah diteruskan. Separuh yang ada duduk dengan punggung tegak dan kedua tangan terlipat sopan, berwajah laki-laki berumur empat puluhan yang kelihatan seperti pegawai arsip yang sabar. Ia hanya punya satu telapak tangan. Yang membuat Isabelle waspada bukan kebencian di wajah itu, melainkan kelegaan."
    ],
    "hx": 0.544,
-   "obj": 1
+   "obj": 1,
+   "sym": "mirror",
+   "lit": "img/cast/lit/sevrin.webp"
   },
   {
    "id": "elysandre",
@@ -167,7 +187,9 @@
     "Hukumnya begini: yang abadi tidak dapat membuat yang baru tanpa memberikan sebagian dari keberadaannya sendiri, maka salah satu dari dua orang tua harus membayar. Ia dan Morvaine berdebat tiga hari, dan ia menang dengan satu kalimat. Ia ditiadakan pada detik Nephtys menarik napas pertama—bukan mati, melainkan tidak lagi ada: tidak lewat gerbang, tidak masuk catatan, tidak bisa dijemput. Satu-satunya jejak rupanya di dunia ini adalah lingkaran emas di sekeliling pupil merah delima putrinya."
    ],
    "hx": 0.541,
-   "obj": 1
+   "obj": 1,
+   "sym": "dawn",
+   "lit": "img/cast/lit/elysandre.webp"
   },
   {
    "id": "marenne",
@@ -184,7 +206,9 @@
    "of": "ravenna",
    "tag": "Marenne",
    "c": 0.01,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "rain",
+   "lit": "img/cast/lit/marenne.webp"
   },
   {
    "id": "celestine",
@@ -199,7 +223,9 @@
    ],
    "hx": 0.503,
    "c": 0.08,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "locket",
+   "lit": "img/cast/lit/celestine.webp"
   },
   {
    "id": "adrian",
@@ -214,7 +240,9 @@
    ],
    "hx": 0.499,
    "c": 0.01,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "banyan",
+   "lit": "img/cast/lit/adrian.webp"
   },
   {
    "id": "melisande",
@@ -229,7 +257,9 @@
    ],
    "hx": 0.433,
    "c": 0.03,
-   "hd": 0.2
+   "hd": 0.2,
+   "sym": "pearls",
+   "lit": "img/cast/lit/melisande.webp"
   },
   {
    "id": "lucas",
@@ -244,7 +274,9 @@
    ],
    "hx": 0.511,
    "c": 0.01,
-   "hd": 0.19
+   "hd": 0.19,
+   "sym": "syringe",
+   "lit": "img/cast/lit/lucas.webp"
   }
  ],
  "others": [
