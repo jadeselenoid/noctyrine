@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const KEY = 'noctyrine.v2.';
   // Raise this (and the two ?v= in index.html) after changing files, so browsers fetch the new ones.
-  const VER = '20261225d';
+  const VER = '20261225e';
   const load = (k, d) => {
     try {
       return JSON.parse(localStorage.getItem(KEY + k)) ?? d;
