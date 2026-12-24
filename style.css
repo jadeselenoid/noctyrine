@@ -3193,3 +3193,17 @@ html:not(.motion) * {
 .cl-dk .cs-body p {
   font-size: 15px;
 }
+
+/* warm light behind the faces in the list and the strip (no sigil here) */
+.cl-card .ct-art,
+.ct-rail .ct-art {
+  background:
+    radial-gradient(ellipse 62% 48% at 50% 30%, rgba(214, 146, 64, 0.42), transparent 72%),
+    radial-gradient(ellipse 40% 70% at 0% 40%, rgba(196, 120, 46, 0.28), transparent 70%),
+    radial-gradient(ellipse 30% 60% at 100% 35%, rgba(196, 120, 46, 0.12), transparent 70%),
+    #120f12;
+}
+.cl-card .ct-art img,
+.ct-rail .ct-art img {
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}

@@ -1185,11 +1185,11 @@
   };
   const castThumb = ({ c, forms }) =>
     `<button class="ct${c.img ? '' : ' noart'}" data-c="${c.id}" aria-label="${esc(c.name)}"><span class="ct-art" aria-hidden="true">${
-      c.img ? `<img src="${c.img}" alt="" draggable="false" style="${castFig(c, 0.4, 0.1, 0.96, 0.02)}">` : `<i>${mono(c.name)}</i>`
+      c.img ? `<img src="${c.lit || c.img}" alt="" draggable="false" style="${castFig(c, 0.4, 0.1, 0.96, 0.02)}">` : `<i>${mono(c.name)}</i>`
     }</span><span class="ct-nm" lang="id">${esc(c.name)}</span></button>`;
   // The list: one card per main character, opening the stage
   const castCard = ({ c }) =>
-    `<button class="cl-card" data-c="${c.id}"><span class="ct-art" aria-hidden="true"><img src="${c.img}" alt="" draggable="false" style="${castFig(c, 0.3, 0.12, 0.9, 0.05)}"></span><span class="cl-k" lang="id">${esc(c.kicker || '')}</span><span class="cl-nm" lang="id">${esc(c.name)}</span></button>`;
+    `<button class="cl-card" data-c="${c.id}"><span class="ct-art" aria-hidden="true"><img src="${c.lit || c.img}" alt="" draggable="false" style="${castFig(c, 0.3, 0.12, 0.9, 0.05)}"></span><span class="cl-k" lang="id">${esc(c.kicker || '')}</span><span class="cl-nm" lang="id">${esc(c.name)}</span></button>`;
   // The minor people: read in place, no stage
   const castDocket = ({ c }) => {
     const meta = c.meta ? c.meta.split(' · ') : [],
