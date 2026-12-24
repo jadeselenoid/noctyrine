@@ -507,6 +507,7 @@
       $('hub').className = 'hub' + (t === 'map' ? ' maphub' : '');
       $('hub').scrollTop = 0;
       show('hub');
+      if (t === 'cast') castView = 'list';
       PAGES[t]();
     });
   $('tablist').onclick = e => {
@@ -1163,7 +1164,8 @@
   };
   let cast = null,
     castSel = '',
-    castForm = '';
+    castForm = '',
+    castView = 'list';
   const castAll = () => (cast ? (cast.featured || []).concat(cast.others || []) : []);
   const castFind = id => castAll().find(c => c.id === id);
   const mono = n => esc((n.replace(/[^A-Za-z]/g, '')[0] || '?').toUpperCase());
@@ -1179,44 +1181,81 @@
     const obj = c.obj || !c.hd,
       sc = obj ? objS : head / c.hd,
       top = obj ? objTop : crown - c.c * sc;
-    return `--s:${sc.toFixed(3)};--top:${top.toFixed(3)};--hx:${((obj ? 0.5 : c.hx ?? 0.5) * 100).toFixed(1)}%`;
+    return `--s:${sc.toFixed(3)};--top:${top.toFixed(3)};--hx:${((c.hx ?? 0.5) * 100).toFixed(1)}%`;
   };
   const castThumb = ({ c, forms }) =>
     `<button class="ct${c.img ? '' : ' noart'}" data-c="${c.id}" aria-label="${esc(c.name)}"><span class="ct-art" aria-hidden="true">${
       c.img ? `<img src="${c.img}" alt="" draggable="false" style="${castFig(c, 0.4, 0.1, 0.96, 0.02)}">` : `<i>${mono(c.name)}</i>`
-    }</span><span class="ct-nm" lang="id">${esc(c.name)}</span>${
-      forms.length > 1 ? `<span class="ct-n" aria-hidden="true">${forms.length} wujud</span>` : ''
-    }</button>`;
+    }</span><span class="ct-nm" lang="id">${esc(c.name)}</span></button>`;
+  // The list: one card per main character, opening the stage
+  const castCard = ({ c }) =>
+    `<button class="cl-card" data-c="${c.id}"><span class="ct-art" aria-hidden="true"><img src="${c.img}" alt="" draggable="false" style="${castFig(c, 0.3, 0.12, 0.9, 0.05)}"></span><span class="cl-k" lang="id">${esc(c.kicker || '')}</span><span class="cl-nm" lang="id">${esc(c.name)}</span></button>`;
+  // The minor people: read in place, no stage
+  const castDocket = ({ c }) => {
+    const meta = c.meta ? c.meta.split(' · ') : [],
+      body = (Array.isArray(c.body) ? c.body : [c.body]).map(t => `<p>${esc(t)}</p>`).join('');
+    return `<details class="cl-dk" lang="id"><summary><i aria-hidden="true">${mono(c.name)}</i><span><b>${esc(c.name)}</b><small>${esc(c.kicker || '')}</small></span></summary>${
+      meta.length ? `<ul class="cs-meta">${meta.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''
+    }<div class="cs-body">${body}</div></details>`;
+  };
   const pageCast = () => {
     const ppl = castPeople(),
       big = ppl.filter(p => p.c.img),
       small = ppl.filter(p => !p.c.img),
       all = castAll(),
       n = all.filter(c => begun(c.from)).length;
-    if (!ppl.some(p => p.c.id === castSel)) {
-      castSel = ppl.length ? ppl[0].c.id : '';
+    if (!big.some(p => p.c.id === castSel)) {
+      castSel = '';
       castForm = '';
+      castView = 'list';
     }
-    $('hub').innerHTML = `<div class="hub-head"><h1 class="h-title">Characters</h1><p>${n} of ${all.length} revealed</p></div>${
+    const head = `<div class="hub-head"><h1 class="h-title">Characters</h1><p>${n} of ${all.length} revealed</p></div>`;
+    if (castView === 'stage' && castSel) {
+      $('hub').innerHTML = `${head}<button class="cl-back" data-list><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>All characters</button><div class="cast-wrap"><section class="cs" id="cs" aria-live="polite"></section><div class="ct-rail main" role="list">${big.map(castThumb).join('')}</div></div>`;
+      $('hub').querySelector('[data-list]').onclick = () => {
+        castView = 'list';
+        fx.move();
+        pageCast();
+        $('hub').scrollTop = 0;
+      };
+      $('hub')
+        .querySelectorAll('.ct[data-c]')
+        .forEach(b => {
+          b.onclick = () => {
+            castSel = b.dataset.c;
+            castForm = '';
+            fx.move();
+            castStage(true);
+          };
+        });
+      castStage(false);
+      const t = $('hub').querySelector(`.ct[data-c="${castSel}"]`);
+      if (t) t.parentNode.scrollLeft = t.offsetLeft - t.parentNode.clientWidth / 2 + t.offsetWidth / 2;
+      return;
+    }
+    $('hub').innerHTML = `${head}${
       ppl.length
-        ? `<div class="cast-wrap"><section class="cs" id="cs" aria-live="polite"></section><div class="ct-rail main" role="list">${big.map(castThumb).join('')}</div></div>${
-            small.length ? `<p class="sec">Also in the file</p><div class="ct-rail mini" role="list">${small.map(castThumb).join('')}</div>` : ''
+        ? `<div class="cl-grid" role="list">${big.map(castCard).join('')}</div>${
+            small.length ? `<p class="sec">Also on the docket</p><div class="cl-docket">${small.map(castDocket).join('')}</div>` : ''
           }`
         : '<p class="empty">People appear here as you read the chapters they step into.</p>'
     }`;
     $('hub')
-      .querySelectorAll('[data-c]')
+      .querySelectorAll('.cl-card[data-c]')
       .forEach(b => {
         b.onclick = () => {
           castSel = b.dataset.c;
           castForm = '';
+          castView = 'stage';
           fx.move();
-          castStage(true);
+          pageCast();
+          $('hub').scrollTop = 0;
         };
       });
-    castStage(false);
   };
   // Sigils drawn behind a portrait. nephtys: a circle cut by one line, seven dots around it (Bab 17).
+  // Sigils drawn behind each portrait (viewBox -100..100). Only Nephtys's is described in the story (Bab 17).
+  // Sigils drawn behind each portrait (viewBox -100..100). Only Nephtys's is described in the story (Bab 17).
   // Sigils drawn behind each portrait (viewBox -100..100). Only Nephtys's is described in the story (Bab 17).
   // Sigils drawn behind each portrait (viewBox -100..100). Only Nephtys's is described in the story (Bab 17).
   // Sigils drawn behind each portrait (viewBox -100..100). Only Nephtys's is described in the story (Bab 17).
@@ -1230,7 +1269,7 @@
     crown: "<circle r=\"62\" stroke-width=\".9\"/><circle r=\"70\" stroke-width=\".35\" stroke-dasharray=\".6 2.6\" opacity=\".8\"/><path d=\"M-46 -60 L-46 -86 L-23 -68 L0 -96 L23 -68 L46 -86 L46 -60\" stroke-width=\"1\"/><g fill=\"url(#sgg)\" stroke=\"none\"><circle cx=\"-46\" cy=\"-89\" r=\"3\"/><circle cx=\"0\" cy=\"-99\" r=\"3\"/><circle cx=\"46\" cy=\"-89\" r=\"3\"/></g>",
     scroll: "<circle r=\"62\" stroke-width=\".9\"/><circle r=\"70\" stroke-width=\".35\" stroke-dasharray=\".6 2.6\" opacity=\".8\"/><path d=\"M-86 -74 V74\" stroke-width=\"1.1\"/><circle cx=\"-86\" cy=\"-78\" r=\"4\"/><circle cx=\"-86\" cy=\"78\" r=\"4\"/><path d=\"M86 -74 V74\" stroke-width=\"1.1\"/><circle cx=\"86\" cy=\"-78\" r=\"4\"/><circle cx=\"86\" cy=\"78\" r=\"4\"/><path d=\"M-80 -56 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 -56 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 -42 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 -42 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 -28 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 -28 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 -14 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 -14 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 0 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 0 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 14 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 14 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 28 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 28 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 42 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 42 H80\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M-80 56 H-66\" stroke-width=\".5\" opacity=\".8\"/><path d=\"M66 56 H80\" stroke-width=\".5\" opacity=\".8\"/>",
     glyph: "<circle r=\"62\" stroke-width=\".9\"/><circle r=\"70\" stroke-width=\".35\" stroke-dasharray=\".6 2.6\" opacity=\".8\"/><path transform=\"translate(0 -82) rotate(0)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(41 -71) rotate(30)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(71 -41) rotate(60)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(82 0) rotate(90)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(71 41) rotate(120)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(41 71) rotate(150)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(0 82) rotate(180)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(-41 71) rotate(210)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(-71 41) rotate(240)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(-82 0) rotate(270)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(-71 -41) rotate(300)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path transform=\"translate(-41 -71) rotate(330)\" d=\"M-3 -5 L3 5 M3 -5 L0 0 M-4 2 H1\" stroke-width=\".8\"/><path d=\"M62 -66 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 z\" fill=\"url(#sgg)\" stroke=\"none\"/>",
-    arch: "<path d=\"M-64 92 V-18 Q-64 -84 0 -98 Q64 -84 64 -18 V92 M-54 92 V-14 Q-54 -74 0 -86 Q54 -74 54 -14 V92\" stroke-width=\".9\"/><g fill=\"url(#sgg)\" stroke=\"none\"><circle cx=\"-64\" cy=\"-18\" r=\"3\"/><circle cx=\"64\" cy=\"-18\" r=\"3\"/></g>",
+    arch: "<path d=\"M-86 90 V-10 Q-86 -70 0 -86 Q86 -70 86 -10 V90 M-76 90 V-6 Q-76 -60 0 -74 Q76 -60 76 -6 V90\" stroke-width=\"1\"/><g fill=\"url(#sgg)\" stroke=\"none\"><circle cx=\"-86\" cy=\"-10\" r=\"3\"/><circle cx=\"86\" cy=\"-10\" r=\"3\"/><circle cx=\"0\" cy=\"-92\" r=\"3\"/></g><circle r=\"62\" stroke-width=\".5\" opacity=\".7\"/>",
     mirror: "<ellipse rx=\"62\" ry=\"84\" pathLength=\"9\" stroke-dasharray=\".88 .12\" stroke-width=\"1.1\"/><path d=\"M0 -74 A52 74 0 0 0 0 74\" stroke-width=\".5\"/><path d=\"M0 -74 A52 74 0 0 1 0 74\" stroke-width=\".5\" stroke-dasharray=\"1 4\" opacity=\".6\"/>",
     locket: "<circle r=\"58\" stroke-width=\"1.1\"/><circle r=\"51\" stroke-width=\".4\"/><circle cy=\"-66\" r=\"6\" stroke-width=\".9\"/><path d=\"M-5 -71 Q-42 -94 -96 -98 M5 -71 Q42 -94 96 -98\" stroke-width=\".9\" stroke-dasharray=\"1.6 1.6\"/><g fill=\"url(#sgg)\" stroke=\"none\"><circle cx=\"54.5\" cy=\"0\" r=\"1.8\"/><circle cx=\"0\" cy=\"54.5\" r=\"1.8\"/><circle cx=\"-54.5\" cy=\"0\" r=\"1.8\"/><circle cx=\"-0\" cy=\"-54.5\" r=\"1.8\"/></g>",
     banyan: "<circle r=\"62\" stroke-width=\".9\"/><circle r=\"70\" stroke-width=\".35\" stroke-dasharray=\".6 2.6\" opacity=\".8\"/><path d=\"M-46 -76 Q-24 -100 0 -86 Q24 -100 46 -76 M-62 -58 Q-80 -70 -76 -88 M62 -58 Q80 -70 76 -88\" stroke-width=\"1\"/><path d=\"M-20 56 Q-44 74 -90 78 M-10 60 Q-30 86 -72 97 M20 56 Q44 74 90 78 M10 60 Q30 86 72 97\" stroke-width=\".9\"/><path d=\"M-78 -54 V-6 M-88 -38 V20 M78 -54 V-6 M88 -38 V20\" stroke-width=\".45\" opacity=\".85\"/>",
@@ -1244,7 +1283,7 @@
   const castStage = scroll => {
     const el = $('cs');
     if (!el) return;
-    const ppl = castPeople(),
+    const ppl = castPeople().filter(p => p.c.img),
       k = ppl.findIndex(p => p.c.id === castSel),
       pp = ppl[k];
     if (!pp) return;
