@@ -40,7 +40,7 @@
    "from": "bab-2",
    "x": 42.64,
    "y": 80.66,
-   "note": "RSJ swasta paling tertutup, 1,5 jam dari kota, di perbukitan pinus. Bangunan putih tiga lantai, teralis dicat putih, dan sebelas bulan yang tidak pernah dibicarakan di meja makan.",
+   "note": "RSJ swasta paling tertutup, 1,5 jam dari kota, di perbukitan pinus. Bangunan putih tiga lantai, terali dicat putih, dan sebelas bulan yang tidak pernah dibicarakan di meja makan.",
    "at": 166,
    "scene": "embun"
   },
@@ -62,7 +62,7 @@
    "from": "bab-4",
    "x": 68.17,
    "y": 28.44,
-   "note": "Hotel pertama Opa Bastian, 23 lantai. Ballroom-nya berlangit-langit lukisan langit malam; di sinilah cincin pewaris dipasang di depan lima ratus tamu.",
+   "note": "Hotel pertama Opa Bastian, 23 lantai. Ruang dansanya berlangit-langit lukisan langit malam; di sinilah cincin pewaris dipasang di depan lima ratus tamu.",
    "at": 58,
    "scene": "hotel"
   },
@@ -73,7 +73,7 @@
    "from": "bab-4",
    "x": 65.29,
    "y": 21.79,
-   "note": "Bekas gudang bawah tanah rumah Valmont, di balik tombol lift yang tidak punya angka. Lantai batu hitam, tujuh pilar bermangkuk perak, dan lingkaran dengan cekungan di pusatnya. Orang tak diundang hanya melihat gudang terkunci, lalu lupa tujuannya.",
+   "note": "Bekas gudang bawah tanah rumah Valmont, di balik tombol lift yang tidak punya angka. Lantai batu hitam, tujuh pilar bermangkuk perak, dan lingkaran dengan cekungan di pusatnya. Orang yang tidak diundang hanya melihat gudang terkunci, lalu lupa tujuannya.",
    "at": 155,
    "scene": "delima"
   },
@@ -106,7 +106,7 @@
    "from": "bab-7",
    "x": 57.37,
    "y": 65.04,
-   "note": "Tempat Isabelle balas mengundang, dan tempat satu pertanyaan akhirnya diajukan tanpa dibungkus pasal. Jawabannya cuma dua kata: \"Aku mengerti.\"",
+   "note": "Tempat Isabelle balas mengundang, dan tempat satu pertanyaan akhirnya diajukan tanpa dibungkus pasal. Jawabannya hanya dua kata: \"Aku mengerti.\"",
    "at": 13,
    "scene": "kotalama"
   },
@@ -139,7 +139,7 @@
    "from": "bab-20",
    "x": 81.29,
    "y": 67.01,
-   "note": "Dermaga tua, jembatan, dan pasir kelabu yang menempel di mana-mana — termasuk di ban depan sebuah kursi roda yang seharusnya tidak pernah keluar gudang.",
+   "note": "Dermaga tua, jembatan, dan pasir kelabu yang menempel di mana-mana, termasuk di ban depan sebuah kursi roda yang seharusnya tidak pernah keluar gudang.",
    "at": 50,
    "scene": "pesisir"
   },
@@ -150,7 +150,7 @@
    "from": "bab-21",
    "x": 48.48,
    "y": 83.92,
-   "note": "Ujung lorong lantai tiga Wisma Embun, pintu tanpa nomor, kuncinya tidak dipinjamkan. Di dalamnya rangka ranjang, kursi kayu, jendela berteralis, dan satu cermin yang tidak berdebu sama sekali.",
+   "note": "Ujung lorong lantai tiga Wisma Embun, pintu tanpa nomor, kuncinya tidak dipinjamkan. Di dalamnya rangka ranjang, kursi kayu, jendela berterali, dan satu cermin yang tidak berdebu sama sekali.",
    "at": 81,
    "scene": "cermin"
   },
@@ -172,7 +172,7 @@
    "from": "bab-34",
    "x": 35.42,
    "y": 40.07,
-   "note": "Tempat final Kompetisi Peradilan Semu Nasional XXXI. Bangku kedua dari depan sisi kiri dibiarkan kosong, dan kosongnya hanya kelihatan oleh satu orang.",
+   "note": "Tempat final Kompetisi Peradilan Semu Nasional XXXI. Bangku kedua dari depan sisi kiri dibiarkan kosong, dan kosongnya hanya terlihat oleh satu orang.",
    "at": 164,
    "scene": "sidang"
   },
@@ -205,7 +205,7 @@
    "from": "prolog",
    "x": 52.05,
    "y": 11.57,
-   "note": "Istana Morvaine, Penguasa Senja. Batu hitam yang memantulkan nyaris segalanya — kecuali di satu ruangan, tempat permukaan memantul pernah dilarang oleh pemiliknya sendiri.",
+   "note": "Istana Morvaine, Penguasa Senja. Batu hitam yang memantulkan nyaris segalanya, kecuali di satu ruangan, tempat permukaan memantul pernah dilarang oleh pemiliknya sendiri.",
    "at": 52,
    "scene": "nekhara"
   },
@@ -216,7 +216,7 @@
    "from": "prolog",
    "x": 51.53,
    "y": 39.36,
-   "note": "Singgasana tulang milik Morvaine dan singgasana obsidian milik Nephtys. Dua puluh satu tahun kosong dan berdebu, lalu suatu malam akhirnya penuh — dan kursinya dibiarkan kosong atas kehendak pemiliknya.",
+   "note": "Singgasana tulang milik Morvaine dan singgasana obsidian milik Nephtys. Dua puluh satu tahun kosong dan berdebu, lalu suatu malam akhirnya penuh, dan kursinya dibiarkan kosong atas kehendak pemiliknya.",
    "at": 139,
    "scene": "balairung"
   },
@@ -238,7 +238,7 @@
    "from": "prolog",
    "x": 17.67,
    "y": 46.28,
-   "note": "Pohon putih berdaun perak, tempat Grevil menjaga mahkota yang tidak dipakai siapa-siapa. Mahkota itu berpendar setiap kali seseorang di dunia atas marah.",
+   "note": "Pohon putih berdaun perak, tempat Grevil menjaga mahkota yang tidak dipakai siapa pun. Mahkota itu berpendar setiap kali seseorang di dunia atas marah.",
    "at": 198,
    "scene": "nekhara"
   },
@@ -271,7 +271,7 @@
    "from": "prolog",
    "x": 77.35,
    "y": 55.44,
-   "note": "Dicatat segalanya di sini, satu perkara per lembar, dijaga Theron dan dua belas juru tulisnya. Termasuk lembar yang namanya dikerik sampai bidangnya kasar.",
+   "note": "Segalanya dicatat di sini, satu perkara per lembar, dijaga Theron dan dua belas juru tulisnya. Termasuk lembar yang namanya dikerik sampai bidangnya kasar.",
    "at": 64,
    "scene": "aula"
   },
@@ -314,7 +314,7 @@
    "id": "topeng-porselen",
    "name": "Topeng porselen",
    "from": "bab-1",
-   "note": "Menutup sisi kiri wajah sejak kecil. Pertama kali ditarik lepas seorang sepupu jauh di sebuah pesta ketika Isabelle berumur sembilan tahun — dan sejak hari itu ia mulai menulis.",
+   "note": "Menutup sisi kiri wajah sejak kecil. Pertama kali ditarik lepas seorang sepupu jauh di sebuah pesta ketika Isabelle berumur sembilan tahun, dan sejak hari itu ia mulai menulis.",
    "at": 5,
    "kind": "object",
    "img": "img/items/topeng-porselen.webp"
@@ -341,7 +341,7 @@
    "id": "pisau-pembuka-surat",
    "name": "Pisau pembuka surat",
    "from": "bab-2",
-   "note": "Milik Opa Bastian, entah kenapa tertinggal di lorong pada malam yang paling tidak tepat. Tidak ada yang pernah menjelaskan bagaimana benda itu sampai ke sana.",
+   "note": "Milik Opa Bastian, entah mengapa tertinggal di lorong pada malam yang paling tidak tepat. Tidak ada yang pernah menjelaskan bagaimana benda itu sampai ke sana.",
    "at": 126,
    "kind": "object",
    "img": "img/items/pisau-pembuka-surat.webp"
@@ -465,7 +465,7 @@
   },
   {
    "id": "catatan-lintas",
-   "name": "Catatan lintas-kehidupan",
+   "name": "Catatan lintas kehidupan",
    "from": "bab-24",
    "note": "Halaman berlipat berisi peringatan dari kehidupan ketiga: jangan pernah mengejarnya sendirian. Di bawahnya ada satu kalimat bertinta jauh lebih baru, dengan tulisan tangan yang sama: \"Dia sudah mengejar.\"",
    "at": 38,
@@ -485,7 +485,7 @@
    "id": "perak-dua-kilo",
    "name": "Dua kilogram perak",
    "from": "bab-27",
-   "note": "Dibeli di tiga toko berbeda, dilebur di cekungan Ruang Delima. Perak cair adalah cermin sempurna yang mati sendiri begitu dingin — sebuah pintu yang menutup sendiri.",
+   "note": "Dibeli di tiga toko berbeda, dilebur di cekungan Ruang Delima. Perak cair adalah cermin sempurna yang mati sendiri begitu dingin—sebuah pintu yang menutup sendiri.",
    "at": 25,
    "kind": "object",
    "img": "img/items/perak-dua-kilo.webp"
@@ -503,7 +503,7 @@
    "id": "ketel-tembaga",
    "name": "Ketel tembaga",
    "from": "bab-31",
-   "note": "Satu-satunya permukaan di rumah itu yang terlewat — dipoles tiap Jumat, dan tidak ada yang berpikir untuk menutupnya. Sesudahnya dikubur di bawah pohon tanjung.",
+   "note": "Satu-satunya permukaan di rumah itu yang terlewat. Ketel itu dipoles tiap Jumat, dan tidak ada yang berpikir untuk menutupnya. Sesudahnya dikubur di bawah pohon tanjung.",
    "at": 6,
    "kind": "object",
    "img": "img/items/ketel-tembaga.webp"
