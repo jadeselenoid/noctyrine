@@ -420,6 +420,11 @@
     root.classList.toggle('motion', set.motion === 'on');
   };
 
+  const castCount = () => {
+    const all = cast ? (cast.featured || []).concat(cast.others || []) : [];
+    return `${all.filter(c => begun(c.from)).length} of ${all.length} revealed`;
+  };
+
   let menuSel = 0;
   const menuItems = () => {
     const cur = current();
@@ -428,6 +433,7 @@
         ? [['Continue', full(byId(cur)), () => openChapter(cur, keep.pos[cur] || 0)]]
         : [['Start reading', 'Prologue', () => openChapter(chapters[0].id, 0)]]),
       ['Chapter index', `${doneCount()} of ${chapters.length} read`, () => openHub('chapters')],
+      ['Characters', castCount(), () => openHub('cast')],
       ['Map', 'Ardhapura and Nekhara', () => openHub('map')],
       ['Evidence', `${dossier.evidence.filter(has).length} of ${dossier.evidence.length} found`, () => openHub('evidence')],
       ['Settings', 'Reading, sound, display', () => openHub('settings')],
