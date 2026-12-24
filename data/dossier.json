@@ -458,7 +458,7 @@
    "id": "lembar-17",
    "name": "Lembar ke-17",
    "from": "bab-23",
-   "note": "Satu perkara, satu lembar. Kelalaian menjemput satu jiwa di pesisir utara; jiwa itu menunggu sebelas tahun. Nama di lembar itu dikerik sampai bidangnya kasar, dan yang mengerik menulisnya sendiri.",
+   "note": "Satu perkara, satu lembar. Kelalaian menjemput satu jiwa di pesisir utara; jiwa itu masih menunggu saat perkaranya diputus. Nama di lembar itu dikerik sampai bidangnya kasar, dan yang mengerik menulisnya sendiri.",
    "at": 92,
    "kind": "envelope",
    "img": "img/items/lembar-17.webp"
@@ -631,7 +631,7 @@
    "from": "bab-23",
    "x": 15.11,
    "y": 18.47,
-   "note": "Wilayah pinggiran yang dianggap paling aman untuk perkara kecil. Kursinya kosong sejak empat ratus tahun lalu dan tidak ada yang mau mengisinya.",
+   "note": "Wilayah pinggiran yang dianggap paling aman untuk perkara kecil. Kursinya kosong sejak empat ratus sepuluh tahun lalu dan tidak ada yang mau mengisinya.",
    "at": 147
   },
   {
@@ -661,7 +661,7 @@
    "from": "epilog-bagian-satu",
    "x": 12.86,
    "y": 62.04,
-   "note": "Penuainya seorang perempuan yang baru diangkat sebelas hari; di wilayah inilah satu jiwa menunggu dua puluh dua tahun karena perkaranya terselip.",
+   "note": "Penuainya seorang perempuan yang baru diangkat sebelas hari; di wilayah inilah satu jiwa menunggu dua puluh satu tahun karena perkaranya terselip.",
    "at": 124
   },
   {
