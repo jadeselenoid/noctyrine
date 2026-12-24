@@ -1174,11 +1174,17 @@
       .filter(c => !c.of || !begun(castFind(c.of) ? castFind(c.of).from : ''))
       .map(c => ({ c, forms: [c].concat(all.filter(f => f.of === c.id)) }));
   };
-  const castPos = hx => Math.round((2 * (hx ?? 0.5) - 0.5) * 100);
+  // Same head size and the same crown line for every portrait; objects (a throne, a mirror) are framed whole.
+  const castFig = (c, head, crown, objS, objTop) => {
+    const obj = c.obj || !c.hd,
+      sc = obj ? objS : head / c.hd,
+      top = obj ? objTop : crown - c.c * sc;
+    return `--s:${sc.toFixed(3)};--top:${top.toFixed(3)};--hx:${((obj ? 0.5 : c.hx ?? 0.5) * 100).toFixed(1)}%`;
+  };
   const castThumb = ({ c, forms }) =>
-    `<button class="ct${c.img ? '' : ' noart'}" data-c="${c.id}" aria-label="${esc(c.name)}"${
-      c.img ? ` style="--img:url(${c.img});--x:${castPos(c.hx)}%"` : ''
-    }><span class="ct-art" aria-hidden="true">${c.img ? '' : `<i>${mono(c.name)}</i>`}</span><span class="ct-nm" lang="id">${esc(c.name)}</span>${
+    `<button class="ct${c.img ? '' : ' noart'}" data-c="${c.id}" aria-label="${esc(c.name)}"><span class="ct-art" aria-hidden="true">${
+      c.img ? `<img src="${c.img}" alt="" draggable="false" style="${castFig(c, 0.4, 0.1, 0.96, 0.02)}">` : `<i>${mono(c.name)}</i>`
+    }</span><span class="ct-nm" lang="id">${esc(c.name)}</span>${
       forms.length > 1 ? `<span class="ct-n" aria-hidden="true">${forms.length} wujud</span>` : ''
     }</button>`;
   const pageCast = () => {
@@ -1227,9 +1233,9 @@
       ppl.length > 1
         ? `<button class="cs-nav cs-prev" data-d="-1" aria-label="Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="cs-nav cs-next" data-d="1" aria-label="Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`
         : '';
-    el.innerHTML = `<div class="cs-art${f.img ? '' : ' noart'}" style="--r:${f.r || 1.25}">${
+    el.innerHTML = `<div class="cs-art${f.img ? '' : ' noart'}">${
       f.img
-        ? `<img src="${f.img}" alt="${esc(f.name)}" style="--hx:${(f.hx ?? 0.5) * 100}%" draggable="false">`
+        ? `<div class="cs-fig"><img src="${f.img}" alt="${esc(f.name)}" style="${castFig(f, 0.18, 0.08, 0.88, 0.06)}" draggable="false"></div>`
         : `<i class="cs-mono" aria-hidden="true">${mono(f.name)}</i>`
     }${NAV}</div><div class="cs-text" lang="id"><span class="eyebrow">${esc(f.kicker || '')}</span><h2 class="cs-name">${esc(f.name)}</h2>${
       pp.forms.length > 1
@@ -1990,7 +1996,7 @@
     if (!$('modal').hidden) return;
     const nm = full(byId(chapter.id));
     modal(
-      `<h2 id="modal-h">Menu</h2><p lang="id">${esc(nm)}</p><div class="d-act" style="grid-template-columns:1fr"><button class="btn gold" data-x data-focus>Resume</button><button class="btn" data-md>Reading mode: ${{ story: 'Story', book: 'Book', scroll: 'Scroll' }[set.mode]}</button><button class="btn" data-g="chapters">Chapter index</button><button class="btn" data-g="map">Map</button><button class="btn" data-g="evidence">Evidence</button><button class="btn" data-g="settings">Settings</button><button class="btn" data-t>Title screen</button></div>`,
+      `<h2 id="modal-h">Menu</h2><p lang="id">${esc(nm)}</p><div class="d-act" style="grid-template-columns:1fr"><button class="btn gold" data-x data-focus>Resume</button><button class="btn" data-md>Reading mode: ${{ story: 'Story', book: 'Book', scroll: 'Scroll' }[set.mode]}</button><button class="btn" data-g="chapters">Chapter index</button><button class="btn" data-g="cast">Characters</button><button class="btn" data-g="map">Map</button><button class="btn" data-g="evidence">Evidence</button><button class="btn" data-g="settings">Settings</button><button class="btn" data-t>Title screen</button></div>`,
     );
     act('[data-x]', closeModal);
     act('[data-g]', b => {

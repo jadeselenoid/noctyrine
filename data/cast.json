@@ -6,15 +6,15 @@
    "from": "prolog",
    "kicker": "Pewaris Valmont",
    "name": "Isabelle Auriane Valmont",
-   "meta": "Ardhapura · 21 tahun · Prolog–Bab 37",
+   "meta": "Ardhapura · Usia 21 tahun · Prolog—Bab 37",
    "body": [
-    "Cucu sulung keluarga Valmont, pewaris tunggal Valmont Group, dan mahasiswa Fakultas Hukum Universitas Ardhapura. Separuh wajah kirinya cacat sejak lahir — dari pelipis sampai dagu, kulitnya berkerut dan keunguan gelap dengan guratan halus yang menyebar seperti retakan pada porselen tua — sedangkan separuh kanannya disebut separuh wajah tercantik di seluruh Ardhapura. Sejak berumur enam tahun ia menutupi sisi kiri itu dengan topeng porselen tipis bertepi ukiran sulur, diikat tali satin di belakang kepala.",
+    "Cucu sulung keluarga Valmont, pewaris tunggal Valmont Group, dan mahasiswa Fakultas Hukum Universitas Ardhapura. Separuh wajah kirinya cacat sejak lahir—dari pelipis sampai dagu, kulitnya berkerut dan keunguan gelap dengan guratan halus yang menyebar seperti retakan pada porselen tua—sedangkan separuh kanannya disebut separuh wajah tercantik di seluruh Ardhapura. Sejak berumur enam tahun ia menutupi sisi kiri itu dengan topeng porselen tipis bertepi ukiran sulur, diikat tali satin di belakang kepala.",
     "Rambutnya hitam, lurus, dan tebal sampai ke pinggang; kulitnya putih cenderung pucat; matanya cokelat gelap sampai sesuatu memicunya, lalu berubah merah delima dengan lingkaran emas yang berpendar perlahan di sekeliling pupil. Sejak dosis obat suntiknya digandakan di Wisma Embun, ia lumpuh dari pinggang ke bawah dan memakai kursi roda permanen. Di jari manis tangan kanannya melingkar Cincin Pewaris Valmont, emas putih berukir akar beringin dengan batu delima merah tua di tengahnya."
    ],
    "hx": 0.474,
    "tag": "Isabelle",
-   "sub": "Wujud manusia",
-   "r": 1.225
+   "c": 0.02,
+   "hd": 0.22
   },
   {
    "id": "nephtys",
@@ -22,16 +22,16 @@
    "from": "prolog",
    "kicker": "Ratu Ilmu Hitam Nekhara",
    "name": "Nephtys Vel'Morra Noctyrine",
-   "meta": "Nekhara · 433 tahun · 412 tahun di kursi penghakiman",
+   "meta": "Nekhara · Usia 433 tahun · Di kursi penghakiman 412 tahun",
    "body": [
     "Putri Morvaine, Penguasa Senja, dan Elysandre, Dewi Fajar. Ia memegang kursi penghakiman Nekhara selama 412 tahun sebelum menitis lewat Kolam Arwah pada satu malam hujan di Ardhapura. Rupanya adalah rupa Isabelle tanpa cacat: satu wajah utuh dari sisi ke sisi, tanpa topeng.",
-    "Matanya merah delima dengan lingkaran emas yang berpendar di sekeliling pupil — warna senja dari ayahnya dan warna fajar dari ibunya dalam satu wajah — dan itulah yang membuat para dewa mundur selangkah pada malam kelahirannya. Rambutnya sehitam tinta sampai ke pinggang, kulitnya pucat seperti cahaya bulan yang tak pernah dikenal kerajaan itu, dan gaun merah anggurnya terhampar di anak tangga singgasana seperti genangan darah yang mengering dengan anggun. Mahkota tipis dari perak hitam berbatu delima ia lepas sebelum menitis; Grevil menyimpannya selama dua puluh satu tahun."
+    "Matanya merah delima dengan lingkaran emas yang berpendar di sekeliling pupil—warna senja dari ayahnya dan warna fajar dari ibunya dalam satu wajah—dan itulah yang membuat para dewa mundur selangkah pada malam kelahirannya. Rambutnya sehitam tinta sampai ke pinggang, kulitnya pucat seperti cahaya bulan yang tak pernah dikenal kerajaan itu, dan gaun merah anggurnya terhampar di anak tangga singgasana seperti genangan darah yang mengering dengan anggun. Mahkota tipis dari perak hitam berbatu delima ia lepas sebelum menitis; Grevil menyimpannya selama dua puluh satu tahun."
    ],
    "hx": 0.54,
    "of": "isabelle",
    "tag": "Nephtys",
-   "sub": "Wujud di Nekhara",
-   "r": 1.213
+   "c": 0.03,
+   "hd": 0.2
   },
   {
    "id": "ravenna",
@@ -39,15 +39,15 @@
    "from": "prolog",
    "kicker": "Peringkat dua angkatan",
    "name": "Ravenna Seraphine Ashworth",
-   "meta": "Ardhapura · tubuh 21 tahun · jiwa 428 tahun",
+   "meta": "Ardhapura · Tubuh 21 tahun · Jiwa 428 tahun",
    "body": [
     "Putri Bertram Ashworth, Kepala Kejaksaan Tinggi Ardhapura, dan mahasiswa seangkatan Isabelle di Fakultas Hukum. Tinggi, jauh lebih tinggi daripada kebanyakan perempuan di ruangan yang sama. Rambutnya hitam lurus sebahu dengan potongan tajam, seolah-olah setiap helainya sudah diberi tahu di mana harus berada; kulitnya pucat dan matanya kelabu dingin seperti langit sebelum badai.",
-    "Di pesta penobatan pewaris, ia satu-satunya tamu yang bergaun hitam sederhana tanpa satu pun perhiasan. Yang tercium darinya bukan parfum, melainkan aroma tanah basah setelah hujan bercampur sesuatu yang dingin dan logam, seperti udara di dalam gua — bau Nekhara, yang juga ia cium samar pada Isabelle. Ingatan lintas-kehidupannya kembali sekaligus pada usia dua belas tahun; ini kehidupan kedelapannya, selalu sebagai anak penegak hukum."
+    "Di pesta penobatan pewaris, ia satu-satunya tamu yang bergaun hitam sederhana tanpa satu pun perhiasan. Yang tercium darinya bukan parfum, melainkan aroma tanah basah setelah hujan bercampur sesuatu yang dingin dan logam, seperti udara di dalam gua—bau Nekhara, yang juga ia cium samar pada Isabelle. Ingatan lintas-kehidupannya kembali sekaligus pada usia dua belas tahun; ini kehidupan kedelapannya, selalu sebagai anak penegak hukum."
    ],
    "hx": 0.449,
    "tag": "Ravenna",
-   "sub": "Kehidupan kedelapan",
-   "r": 1.239
+   "c": 0.12,
+   "hd": 0.21
   },
   {
    "id": "vharrein",
@@ -55,7 +55,7 @@
    "from": "bab-10",
    "kicker": "Penuai jiwa Nekhara",
    "name": "Vharrein",
-   "meta": "Nekhara · 401 tahun bertugas",
+   "meta": "Nekhara · Bertugas 401 tahun",
    "body": [
     "Nama kerja Ravenna di Nekhara, artinya “yang tidak pernah terlambat” dalam bahasa tua kerajaan itu; ia sendiri yang memilihnya 401 tahun lalu. Penuai dilarang memakai nama manusianya saat bertugas, karena nama asli bisa dipakai untuk mengikat, dan di Nekhara tak ada yang memanggilnya Ravenna.",
     "Ia melepas wujud manusianya seperti orang melepas mantel basah, dan yang melangkah keluar adalah sosok berjubah kerja penuai yang tidak basah oleh hujan, dengan mata yang tidak lagi memantulkan apa pun. Sabitnya muncul dari bayangannya: gagang panjang hitam legam dan mata sabit melengkung yang berkilau pucat seperti cahaya bulan yang membeku. Dalam wujud ini ia berpindah lewat bayangan dan tidak terlihat oleh manusia. Tiga keterlambatan dalam setahun terakhir adalah yang pertama sepanjang sejarah kerjanya."
@@ -63,8 +63,8 @@
    "hx": 0.404,
    "of": "ravenna",
    "tag": "Vharrein",
-   "sub": "Wujud penuai",
-   "r": 1.31
+   "c": 0.1,
+   "hd": 0.19
   },
   {
    "id": "morvaine",
@@ -72,13 +72,14 @@
    "from": "prolog",
    "kicker": "Penguasa Senja",
    "name": "Morvaine",
-   "meta": "Nekhara · Dewa Kematian · ayah Nephtys",
+   "meta": "Nekhara · Dewa Kematian · Ayah Nephtys",
    "body": [
     "Dewa Kematian dan penguasa Nekhara. Jubah hitamnya tidak bergerak meski ada angin, dan matanya tidak berwarna. Singgasananya di Balairung Penghakiman dirangkai dari tulang-tulang pucat yang menyatu tanpa sambungan.",
     "Ia sering pergi tanpa memberi tahu tujuannya, dan alasannya menunda penobatan Nephtys tidak pernah ia jelaskan kepada siapa pun. Bila ia naik ke dunia manusia, ia memakai rupa seorang laki-laki tua bertubuh tinggi dengan mantel panjang."
    ],
    "hx": 0.429,
-   "r": 1.222
+   "c": 0.01,
+   "hd": 0.2
   },
   {
    "id": "grevil",
@@ -86,13 +87,14 @@
    "from": "prolog",
    "kicker": "Kepala pelayan Istana Obsidian",
    "name": "Grevil",
-   "meta": "Nekhara · saksi tunggal penitisan",
+   "meta": "Nekhara · Saksi tunggal penitisan",
    "body": [
     "Kerangka setinggi hampir dua meter, berjas hitam berekor, dengan kacamata berlensa satu yang memberi kesan berwibawa. Ia satu-satunya yang menyaksikan malam Nephtys menitis.",
     "Selama dua puluh satu tahun ia duduk membungkuk di tepi Kolam Arwah dengan mahkota perak hitam di pangkuannya, menunggu. Batu delima pada mahkota itu berpendar makin terang setiap kali Nephtys memakai kuasanya di dunia atas."
    ],
    "hx": 0.464,
-   "r": 1.22
+   "c": 0.01,
+   "hd": 0.19
   },
   {
    "id": "theron",
@@ -100,13 +102,14 @@
    "from": "prolog",
    "kicker": "Kepala Aula Catatan",
    "name": "Theron",
-   "meta": "Nekhara · 319 tahun",
+   "meta": "Nekhara · Menjabat 319 tahun",
    "body": [
     "Juru tulis muda yang baru dipindahkan dari tugas penuaian pada malam Nephtys lahir, dan kini kepala catatan kerajaan. Ia berdiri di meja panjang Aula Catatan dengan gulungan putusan di tangannya, di antara rak-rak tinggi dan lentera-lentera kecil yang bergerak sendiri mengikuti siapa pun yang lewat di bawahnya, sehingga tidak ada yang bisa bersembunyi di ruangan itu.",
-    "Selama 319 tahun suaranya tidak pernah berubah saat membaca gulungan — hanya sekali, dan patah pada kata kelima. Dialah yang membuka kembali perkara yang sudah ditutup empat dewa, dengan satu kalimat di kepalanya: perkara dibuka kembali atas temuan baru. Alasannya sederhana: empat dewa menutup perkara seorang ratu, bukan perkara seorang penuai."
+    "Selama 319 tahun suaranya tidak pernah berubah saat membaca gulungan—hanya sekali, dan patah pada kata kelima. Dialah yang membuka kembali perkara yang sudah ditutup empat dewa, dengan satu kalimat di kepalanya: perkara dibuka kembali atas temuan baru. Alasannya sederhana: empat dewa menutup perkara seorang ratu, bukan perkara seorang penuai."
    ],
    "hx": 0.528,
-   "r": 1.209
+   "c": 0.01,
+   "hd": 0.18
   },
   {
    "id": "corwin",
@@ -114,13 +117,14 @@
    "from": "bab-19",
    "kicker": "Penuai senior, utusan Theron",
    "name": "Corwin",
-   "meta": "Nekhara · 61 tahun bertugas",
+   "meta": "Nekhara · Bertugas 61 tahun",
    "body": [
     "Penuai senior dengan jubah kerja yang selalu terlalu rapi untuk jamnya. Ia menulis di udara dengan dua jari, dan hurufnya menyala sebentar lalu padam. Wajahnya sudah lama tidak berusaha menyerupai wajah manusia.",
-    "Ia biasanya sudah berlutut sebelum sempat disuruh tidak usah, dan ia membawa naik gulungan perkara ke dunia manusia dalam tumpukan kecil karena Theron melarang lebih dari tujuh sekaligus. Ketika koridor Nekhara mulai bertaruh dengan jatah tugas soal siapa yang berikutnya dipanggil, ia ikut — dan ia bertaruh pada perkaranya sendiri."
+    "Ia biasanya sudah berlutut sebelum sempat disuruh tidak usah, dan ia membawa naik gulungan perkara ke dunia manusia dalam tumpukan kecil karena Theron melarang lebih dari tujuh sekaligus. Ketika koridor Nekhara mulai bertaruh dengan jatah tugas soal siapa yang berikutnya dipanggil, ia ikut—dan ia bertaruh pada perkaranya sendiri."
    ],
    "hx": 0.505,
-   "r": 1.325
+   "c": 0.02,
+   "hd": 0.2
   },
   {
    "id": "alderic",
@@ -128,13 +132,14 @@
    "from": "bab-35",
    "kicker": "Pemimpin faksi sisi timur",
    "name": "Alderic",
-   "meta": "Nekhara · 42 penuai senior",
+   "meta": "Nekhara · Memimpin 42 penuai senior",
    "body": [
     "Penuai paling senior di sisi timur Balairung, berjubah abu-abu tua, berdiri di barisan terdepan dari empat puluh dua penuai yang menggugat kursi penghakiman. Suaranya sangat sopan dan sangat jernih, sehingga seluruh ruangan selalu mendengarnya.",
     "Ia mengajukan permohonannya tiga kali, tepat pada jam yang dijadwalkan, dan kalah bukan karena argumennya melainkan karena untuk pertama kalinya dalam empat ratus tahun seseorang mengajukan pertanyaan kepada pemegang kursi dan dijawab. Pada ritus pelucutan, dialah yang terakhir berdiri dan paling lama berlutut."
    ],
    "hx": 0.538,
-   "r": 1.176
+   "c": 0.02,
+   "hd": 0.19
   },
   {
    "id": "sevrin",
@@ -142,13 +147,13 @@
    "from": "bab-37",
    "kicker": "Penuai yang lalai",
    "name": "Sevrin",
-   "meta": "Nekhara · terkurung 400 tahun · perkara 1412",
+   "meta": "Nekhara · Terkurung 400 tahun · Perkara 1412",
    "body": [
     "Penuai yang lalai menjemput seorang gadis di anak tangga pengadilan, dan karena kelalaian itu Nephtys menjatuhkan putusan yang mengikatnya pada sisi dalam segala permukaan yang memantul, tanpa batas waktu. Empat ratus tahun ia tidak bisa melangkah keluar satu kali pun. Ia bisa melihat, ia bisa menghitung, dan ia bisa menarik siapa saja yang berdiri sendirian di depannya.",
-    "Separuh dirinya tidak ada — bukan hancur dan bukan terpotong, melainkan tidak selesai, seperti gambar yang garisnya berhenti di tengah dan tidak pernah diteruskan. Separuh yang ada duduk dengan punggung tegak dan kedua tangan terlipat sopan, berwajah laki-laki berumur empat puluhan yang kelihatan seperti pegawai arsip yang sabar. Ia hanya punya satu telapak tangan. Yang membuat Isabelle waspada bukan kebencian di wajah itu, melainkan kelegaan."
+    "Separuh dirinya tidak ada—bukan hancur dan bukan terpotong, melainkan tidak selesai, seperti gambar yang garisnya berhenti di tengah dan tidak pernah diteruskan. Separuh yang ada duduk dengan punggung tegak dan kedua tangan terlipat sopan, berwajah laki-laki berumur empat puluhan yang kelihatan seperti pegawai arsip yang sabar. Ia hanya punya satu telapak tangan. Yang membuat Isabelle waspada bukan kebencian di wajah itu, melainkan kelegaan."
    ],
    "hx": 0.544,
-   "r": 1.342
+   "obj": 1
   },
   {
    "id": "elysandre",
@@ -156,13 +161,13 @@
    "from": "prolog",
    "kicker": "Sang Cahaya Pertama",
    "name": "Elysandre",
-   "meta": "Serambi Empat · kursi kelima · 1.200 tahun",
+   "meta": "Serambi Empat · Kursi kelima · Usia 1.200 tahun",
    "body": [
-    "Dewi Fajar dan ibu Nephtys. Ia tidak punya wujud yang bisa digambarkan, karena para dewa tidak punya tubuh — mereka hanya ada. Yang tersisa dari dirinya adalah kursi kelima di Serambi Empat, yang dibiarkan bersih dan kosong selamanya.",
-    "Hukumnya begini: yang abadi tidak dapat membuat yang baru tanpa memberikan sebagian dari keberadaannya sendiri, maka salah satu dari dua orang tua harus membayar. Ia dan Morvaine berdebat tiga hari, dan ia menang dengan satu kalimat. Ia ditiadakan pada detik Nephtys menarik napas pertama — bukan mati, melainkan tidak lagi ada: tidak lewat gerbang, tidak masuk catatan, tidak bisa dijemput. Satu-satunya jejak rupanya di dunia ini adalah lingkaran emas di sekeliling pupil merah delima putrinya."
+    "Dewi Fajar dan ibu Nephtys. Ia tidak punya wujud yang bisa digambarkan, karena para dewa tidak punya tubuh—mereka hanya ada. Yang tersisa dari dirinya adalah kursi kelima di Serambi Empat, yang dibiarkan bersih dan kosong selamanya.",
+    "Hukumnya begini: yang abadi tidak dapat membuat yang baru tanpa memberikan sebagian dari keberadaannya sendiri, maka salah satu dari dua orang tua harus membayar. Ia dan Morvaine berdebat tiga hari, dan ia menang dengan satu kalimat. Ia ditiadakan pada detik Nephtys menarik napas pertama—bukan mati, melainkan tidak lagi ada: tidak lewat gerbang, tidak masuk catatan, tidak bisa dijemput. Satu-satunya jejak rupanya di dunia ini adalah lingkaran emas di sekeliling pupil merah delima putrinya."
    ],
    "hx": 0.541,
-   "r": 1.27
+   "obj": 1
   },
   {
    "id": "marenne",
@@ -170,7 +175,7 @@
    "from": "prolog",
    "kicker": "Kehidupan pertama Ravenna",
    "name": "Marenne",
-   "meta": "Kota yang hilang dari peta · 16 tahun",
+   "meta": "Kota yang hilang dari peta · Usia 16 tahun",
    "body": [
     "Anak seorang hakim, dari tujuh generasi hakim yang potretnya tergantung berbingkai kayu hitam di rumah mereka. Malam itu ayahnya ditahan oleh penguasa daerah yang tidak menyukai putusan terakhirnya, dan ia berlari menembus hujan ke kantor pengadilan untuk mengambil berkas yang bisa membuktikan ayahnya benar.",
     "Ia mati di anak tangga pengadilan sambil memeluk berkas itu. Penuai yang seharusnya menjemputnya tidak datang, maka ia menunggu sebelas tahun di anak tangga yang sama sambil menonton sidang dan menghafal perkara, karena itulah aturannya. Namanya tidak pernah tercatat di mana pun, sebab jiwa yang tidak dijemput tidak masuk ke dalam catatan mana pun."
@@ -178,8 +183,8 @@
    "hx": 0.537,
    "of": "ravenna",
    "tag": "Marenne",
-   "sub": "Kehidupan pertama",
-   "r": 1.178
+   "c": 0.01,
+   "hd": 0.19
   },
   {
    "id": "celestine",
@@ -187,13 +192,14 @@
    "from": "bab-1",
    "kicker": "Ibu Isabelle",
    "name": "Celestine Valmont",
-   "meta": "Ardhapura · 23 tahun menikah",
+   "meta": "Ardhapura · Menikah 23 tahun",
    "body": [
-    "Anak seorang guru dari kota kecil di pesisir, bukan dari keluarga kaya — dan itu yang dipakai keluarga suaminya untuk menghinanya selama dua puluh tahun. Bertubuh kecil dan makin kurus di tahun-tahun terakhir, berambut gelap yang disanggul sederhana.",
+    "Anak seorang guru dari kota kecil di pesisir, bukan dari keluarga kaya—dan itu yang dipakai keluarga suaminya untuk menghinanya selama dua puluh tahun. Bertubuh kecil dan makin kurus di tahun-tahun terakhir, berambut gelap yang disanggul sederhana.",
     "Ia selalu mencium kening Isabelle tepat di batas wajah, di garis tempat yang mulus bertemu yang berkerut. Di lehernya tergantung liontin Dumaine yang turun-temurun, dengan satu pesan yang diwariskan bersamanya: jangan pernah dikilapkan."
    ],
    "hx": 0.503,
-   "r": 1.29
+   "c": 0.08,
+   "hd": 0.19
   },
   {
    "id": "adrian",
@@ -201,13 +207,14 @@
    "from": "bab-1",
    "kicker": "Presiden direktur Valmont Group",
    "name": "Adrian Valmont",
-   "meta": "Ardhapura · 50-an",
+   "meta": "Ardhapura · Usia 50-an",
    "body": [
     "Ayah Isabelle, putra sulung, dan satu-satunya pemegang kewenangan menunjuk penerus. Laki-laki tinggi dengan bahu yang sedikit turun, rambut yang beruban cepat, setelan gelap, dan jas yang sering tersampir di lengan. Di jarinya cincin presiden direktur.",
-    "Sopan, tenang, dan menghindari konflik sampai ia tidak bisa lagi. Ia yang merenovasi rumah untuk kursi roda, yang menetapkan Isabelle pewaris tunggal di depan dewan dengan satu kalimat — dewan bekerja untuknya — dan yang kemudian menawarkan perusahaan, uang, atau dirinya sendiri untuk berbohong di depan orang, tanpa bertanya apa pun, karena ia sudah terlambat sebelas bulan sekali dan tidak akan terlambat dua kali."
+    "Sopan, tenang, dan menghindari konflik sampai ia tidak bisa lagi. Ia yang merenovasi rumah untuk kursi roda, yang menetapkan Isabelle pewaris tunggal di depan dewan dengan satu kalimat—dewan bekerja untuknya—dan yang kemudian menawarkan perusahaan, uang, atau dirinya sendiri untuk berbohong di depan orang, tanpa bertanya apa pun, karena ia sudah terlambat sebelas bulan sekali dan tidak akan terlambat dua kali."
    ],
    "hx": 0.499,
-   "r": 1.178
+   "c": 0.01,
+   "hd": 0.19
   },
   {
    "id": "melisande",
@@ -215,13 +222,14 @@
    "from": "bab-1",
    "kicker": "Perempuan berkalung mutiara",
    "name": "Melisande Valmont",
-   "meta": "Ardhapura · ± 50 tahun",
+   "meta": "Ardhapura · Sekitar 50 tahun",
    "body": [
-    "Putri bungsu Bastian dan penghujat paling keras di meja makan Valmont. Rambutnya disasak rapi, parfumnya manis dan berat, dan kalung mutiara tiga lapisnya tidak pernah ia lepas — perempuan berkalung mutiara yang muncul di Prolog.",
+    "Putri bungsu Bastian dan penghujat paling keras di meja makan Valmont. Rambutnya disasak rapi, parfumnya manis dan berat, dan kalung mutiara tiga lapisnya tidak pernah ia lepas—perempuan berkalung mutiara yang muncul di Prolog.",
     "Dialah yang mendorong Rey menjadi pewaris, dan dialah yang berkata bahwa darah tidak bisa bohong. Gelas di tangannyalah yang retak sendiri pada malam pertama mata Isabelle berubah."
    ],
    "hx": 0.433,
-   "r": 1.254
+   "c": 0.03,
+   "hd": 0.2
   },
   {
    "id": "lucas",
@@ -229,13 +237,14 @@
    "from": "bab-3",
    "kicker": "Kepala psikiater Wisma Embun",
    "name": "Dr. Lucas Verhoeven",
-   "meta": "Wisma Embun · 40-an",
+   "meta": "Wisma Embun · Usia 40-an",
    "body": [
     "Tampan, terawat, bangga pada deretan sertifikat di dindingnya, dengan senyum yang tidak pernah sampai ke matanya. Ia menyita buku catatan merah Isabelle pada hari ketiga dan menyimpannya di laci mejanya.",
-    "Dialah yang memerintahkan dosis obat suntik itu digandakan, bagaimanapun caranya, lalu berlindung di balik kontrak perawatan ketika akibatnya ternyata permanen. Kelumpuhan Isabelle adalah perbuatannya — dan tidak ada satu pun ilmu hitam di dunia ini yang bisa membatalkan sesuatu yang dilakukan manusia kepada manusia."
+    "Dialah yang memerintahkan dosis obat suntik itu digandakan, bagaimanapun caranya, lalu berlindung di balik kontrak perawatan ketika akibatnya ternyata permanen. Kelumpuhan Isabelle adalah perbuatannya—dan tidak ada satu pun ilmu hitam di dunia ini yang bisa membatalkan sesuatu yang dilakukan manusia kepada manusia."
    ],
    "hx": 0.511,
-   "r": 1.282
+   "c": 0.01,
+   "hd": 0.19
   }
  ],
  "others": [
@@ -244,77 +253,99 @@
    "from": "bab-1",
    "kicker": "Valmont",
    "name": "Bastian Valmont",
-   "body": "Kakek Isabelle, 78 tahun, pendiri Valmont Group dan tuan rumah makan malam Minggu. Punggungnya masih tegak, rambutnya putih dan disisir ke belakang, suaranya rendah dan jarang dipakai. Satu-satunya orang yang tidak bereaksi saat gelas itu pecah; ia justru menatap Isabelle dengan mata menyipit, terutama pada cincinnya."
+   "body": [
+    "Kakek Isabelle, 78 tahun, pendiri Valmont Group dan tuan rumah makan malam Minggu. Punggungnya masih tegak, rambutnya putih dan disisir ke belakang, suaranya rendah dan jarang dipakai. Satu-satunya orang yang tidak bereaksi saat gelas itu pecah; ia justru menatap Isabelle dengan mata menyipit, terutama pada cincinnya."
+   ]
   },
   {
    "id": "darius",
    "from": "bab-1",
    "kicker": "Valmont",
    "name": "Darius Valmont",
-   "body": "Om Isabelle, putra kedua, direktur keuangan. Kurus, berkacamata, dingin, dan berbicara seperti laporan keuangan, lengkap dengan angka persentase. Laki-laki yang memeriksa jam tangannya di Prolog. Istrinya pindah ke luar negeri dan alasannya tidak pernah dibicarakan di rumah itu."
+   "body": [
+    "Paman Isabelle, putra kedua, direktur keuangan. Kurus, berkacamata, dingin, dan berbicara seperti laporan keuangan, lengkap dengan angka persentase. Laki-laki yang memeriksa jam tangannya di Prolog. Istrinya pindah ke luar negeri dan alasannya tidak pernah dibicarakan di rumah itu."
+   ]
   },
   {
    "id": "hendrick",
    "from": "bab-1",
    "kicker": "Aumont",
    "name": "Hendrick Aumont",
-   "body": "Suami Melisande. Gemuk, ramah, berwajah merah kalau tertawa, dan selalu mengangguk pada istrinya sebelum sempat memikirkan apa yang baru saja dikatakan istrinya."
+   "body": [
+    "Suami Melisande. Gemuk, ramah, berwajah merah kalau tertawa, dan selalu mengangguk pada istrinya sebelum sempat memikirkan apa yang baru saja dikatakan istrinya."
+   ]
   },
   {
    "id": "rey",
    "from": "bab-1",
    "kicker": "Valmont",
    "name": "Reynard “Rey”",
-   "body": "Putra Melisande, 21 tahun, lulusan sekolah bisnis di luar negeri dan kandidat pewaris saingan. Rambutnya disisir rapi ke belakang dan sindirannya selalu halus. Sejak Bab 2 ada bekas luka gores merah muda di bawah dagunya, dari pisau pembuka surat perak milik kakeknya — dan ia sudah melihat mata merah-emas itu dari jarak sedekat itu."
+   "body": [
+    "Putra Melisande, 21 tahun, lulusan sekolah bisnis di luar negeri dan kandidat pewaris saingan. Rambutnya disisir rapi ke belakang dan sindirannya selalu halus. Sejak Bab 2 ada bekas luka gores merah muda di bawah dagunya, dari pisau pembuka surat perak milik kakeknya—dan ia sudah melihat mata merah-emas itu dari jarak sedekat itu."
+   ]
   },
   {
    "id": "sasha",
    "from": "bab-1",
    "kicker": "Valmont",
    "name": "Sasha",
-   "body": "Putri Melisande, 18 tahun, seumuran Isabelle. Rambut panjang dicat cokelat terang, ponsel yang tidak pernah lepas dari tangannya. Ia sudah memotret Isabelle diam-diam 112 kali sejak umur dua belas, dan sejak melihat mata sepupunya berubah saat gelas itu pecah, ia tidak pernah lagi berani menatap mata Isabelle."
+   "body": [
+    "Putri Melisande, 18 tahun, seumuran Isabelle. Rambut panjang dicat cokelat terang, ponsel yang tidak pernah lepas dari tangannya. Ia sudah memotret Isabelle diam-diam 112 kali sejak umur dua belas, dan sejak melihat mata sepupunya berubah saat gelas itu pecah, ia tidak pernah lagi berani menatap mata Isabelle."
+   ]
   },
   {
    "id": "lorna",
    "from": "bab-1",
    "kicker": "Rumah Valmont",
    "name": "Bi Lorna",
-   "body": "Pembantu di rumah Adrian, perempuan setengah baya berbadan kecil yang bangun paling pagi di rumah itu. Dialah yang mendengar Isabelle berbicara dalam bahasa kuno tengah malam, dan yang memilih untuk tidak menceritakannya kepada siapa pun."
+   "body": [
+    "Pembantu di rumah Adrian, perempuan setengah baya berbadan kecil yang bangun paling pagi di rumah itu. Dialah yang mendengar Isabelle berbicara dalam bahasa kuno tengah malam, dan yang memilih untuk tidak menceritakannya kepada siapa pun."
+   ]
   },
   {
    "id": "mentega",
    "from": "bab-1",
    "kicker": "Rumah Valmont",
    "name": "Mentega",
-   "body": "Kucing jingga gemuk milik Isabelle, yang dulu tidur di pangkuannya setiap sore. Sekarang ia tidak mau masuk ke kamar itu lagi."
+   "body": [
+    "Kucing jingga gemuk milik Isabelle, yang dulu tidur di pangkuannya setiap sore. Sekarang ia tidak mau masuk ke kamar itu lagi."
+   ]
   },
   {
    "id": "marta",
    "from": "bab-3",
    "kicker": "Wisma Embun",
    "name": "Suster Marta",
-   "body": "Kepala perawat lantai tiga, 50-an, berambut kelabu pendek, kaku, dan tidak mudah dibohongi. Pergelangan tangannya dicakar Isabelle pada hari ketiga. Ia salah satu dari sedikit orang yang melihat mata pasien itu berubah warna, dan ia pula yang membatalkan perintah melepas jaket pengekang karena menghitung sendiri berapa detik air mata itu berhenti."
+   "body": [
+    "Kepala perawat lantai tiga, 50-an, berambut kelabu pendek, kaku, dan tidak mudah dibohongi. Pergelangan tangannya dicakar Isabelle pada hari ketiga. Ia salah satu dari sedikit orang yang melihat mata pasien itu berubah warna, dan ia pula yang membatalkan perintah melepas jaket pengekang karena menghitung sendiri berapa detik air mata itu berhenti."
+   ]
   },
   {
    "id": "bertram",
    "from": "bab-4",
    "kicker": "Ashworth",
    "name": "Bertram Ashworth",
-   "body": "Ayah Ravenna, Kepala Kejaksaan Tinggi Ardhapura, generasi ketujuh penegak hukum dalam keluarganya. Berahang persegi, berkacamata baca, dan tidak pernah kalah di pengadilan. Setiap nilai ujian putrinya dibahas di meja makan, karena Jaksa Ashworth tidak pernah kalah."
+   "body": [
+    "Ayah Ravenna, Kepala Kejaksaan Tinggi Ardhapura, generasi ketujuh penegak hukum dalam keluarganya. Berahang persegi, berkacamata baca, dan tidak pernah kalah di pengadilan. Setiap nilai ujian putrinya dibahas di meja makan, karena Jaksa Ashworth tidak pernah kalah."
+   ]
   },
   {
    "id": "larissa",
    "from": "bab-5",
    "kicker": "Fakultas Hukum",
    "name": "Larissa Hanindya Hollendale",
-   "body": "Anak tunggal pengusaha properti Harlan Hollendale dan pengikut Ravenna; 19 tahun, berambut panjang cokelat gelap, bersuara nyaring di tempat yang bisa didengar orang. Menurut hitungan Nephtys, ia membicarakan Isabelle 312 kali di tempat seperti itu. Ia mati di pesta ulang tahun ke-60 ayahnya; jenazahnya ditemukan ibunya pukul 07.20 dengan rambut memutih seluruhnya dan berat badan berkurang 11 kilogram."
+   "body": [
+    "Anak tunggal pengusaha properti Harlan Hollendale dan pengikut Ravenna; 19 tahun, berambut panjang cokelat gelap, bersuara nyaring di tempat yang bisa didengar orang. Menurut hitungan Nephtys, ia membicarakan Isabelle 312 kali di tempat seperti itu. Ia mati di pesta ulang tahun ke-60 ayahnya; jenazahnya ditemukan ibunya pukul 07.20 dengan rambut memutih seluruhnya dan berat badan berkurang 11 kilogram."
+   ]
   },
   {
    "id": "delphine",
    "from": "bab-5",
    "kicker": "Fakultas Hukum",
    "name": "Delphine",
-   "body": "Pengikut Ravenna yang berambut pendek, bertubuh kecil, dan berbicara cepat. Ia yang mengangkat soal kursi roda dan rumah sakit jiwa di kantin, sampai Ravenna menghentikannya dengan satu kata: “Cukup.”"
+   "body": [
+    "Pengikut Ravenna yang berambut pendek, bertubuh kecil, dan berbicara cepat. Ia yang mengangkat soal kursi roda dan rumah sakit jiwa di kantin, sampai Ravenna menghentikannya dengan satu kata: “Cukup.”"
+   ]
   }
  ]
 }
