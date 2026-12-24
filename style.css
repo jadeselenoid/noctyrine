@@ -3215,3 +3215,290 @@ html:not(.motion) * {
 .ct-rail .ct-art img {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
 }
+
+/* Preview: what is written on letters, documents and clippings (text in data/preview.json) */
+.box.big .d-act [data-pv] {
+  grid-column: 1/-1;
+}
+.pv-lock {
+  margin: 0;
+}
+#ed .d-act:has([data-pv]) {
+  grid-template-columns: 1fr 1fr;
+}
+#ed .d-act:has([data-pv]) [data-go] {
+  grid-column: 1/-1;
+}
+.pv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pv-tabs button {
+  min-height: 44px;
+  padding: 6px 16px;
+  font: 600 17px/1.2 var(--body);
+  color: var(--mute);
+  border: 1px solid var(--line);
+}
+.pv-tabs button[aria-pressed='true'] {
+  color: var(--gold2);
+  border-color: var(--gold3);
+  background: rgba(217, 189, 132, 0.1);
+}
+.pv {
+  position: relative;
+  width: min(640px, 100%);
+  margin: 4px auto;
+  padding: clamp(22px, 5vw, 46px);
+  display: grid;
+  gap: 14px;
+  text-align: left;
+  font: 400 calc(var(--fs) * 0.95) / 1.5 var(--body);
+  color: #2b1f18;
+  background: #d9c6a0 url(img/paper.jpg) center/cover;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.7),
+    inset 0 0 60px rgba(90, 56, 20, 0.35);
+  overflow-wrap: anywhere;
+}
+.motion .pv {
+  animation: pv-in 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes pv-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+}
+.pv p,
+.pv h3,
+.pv figure {
+  margin: 0;
+}
+.pv h3 {
+  font: 700 1.35em/1.2 var(--head);
+  color: #20140e;
+}
+.pv-ket {
+  width: min(640px, 100%);
+  margin: 0 auto;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.pv-bar {
+  display: inline-block;
+  width: min(210px, 80%);
+  height: 0.62em;
+  background: repeating-linear-gradient(90deg, rgba(43, 31, 24, 0.5) 0 26px, transparent 26px 32px);
+  filter: blur(1.2px);
+}
+.pv-li:nth-child(even) .pv-bar {
+  width: min(160px, 62%);
+}
+.pv-lab {
+  font: 700 0.72em/1.3 var(--head);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a2320;
+}
+.pv-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 32%) 1fr;
+  gap: 4px 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(43, 31, 24, 0.3);
+}
+.pv-row span {
+  color: #5e4a39;
+}
+.pv-row b {
+  font-weight: 600;
+}
+.pv-ink,
+.pv-small,
+.pv-hand,
+.pv-list .pv-li b {
+  font-family: Caveat, cursive;
+  font-size: calc(var(--fs) * 1.25);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* clippings */
+.pv-news {
+  background: #d8cfb9;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.7),
+    inset 0 0 70px rgba(120, 92, 48, 0.3);
+}
+.pv-mast {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font: 700 0.75em/1.2 var(--head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 4px double #2b1f18;
+  border-bottom: 1px solid #2b1f18;
+}
+.pv-news h3 {
+  font: 800 1.75em/1.14 'Playfair Display', Georgia, serif;
+}
+.pv-cols {
+  columns: 2 230px;
+  column-gap: 26px;
+}
+.pv-cols p + p {
+  margin-top: 0.6em;
+}
+.pv .pv-lead {
+  font-size: 1.25em;
+  font-weight: 700;
+}
+.pv .pv-foot {
+  padding-top: 8px;
+  font-size: 0.85em;
+  color: #5e4a39;
+  border-top: 1px solid rgba(43, 31, 24, 0.5);
+}
+.pv figure div {
+  display: grid;
+  gap: 11px;
+  padding: 20px;
+  background: #efe8d8;
+  border: 1px solid rgba(43, 31, 24, 0.4);
+}
+.pv figure i {
+  height: 6px;
+  background: rgba(43, 31, 24, 0.42);
+  filter: blur(1.5px);
+}
+.pv figure i:nth-child(3n) {
+  width: 62%;
+}
+.pv figcaption {
+  padding-top: 6px;
+  font-size: 0.85em;
+  font-style: italic;
+}
+
+/* hospital form */
+.pv-form {
+  background: #e6e0d2;
+}
+.pv-form .pv-row,
+.pv-form h3 {
+  font-family: Courier, monospace;
+}
+.pv-form .pv-row {
+  font-size: 0.88em;
+}
+.pv .pv-stamp {
+  justify-self: end;
+  margin: -8px 0 -6px;
+  padding: 4px 12px;
+  font: 700 0.8em/1.3 Courier, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a02a2a;
+  border: 2px solid #a02a2a;
+  transform: rotate(7deg);
+}
+.pv-form .pv-ink {
+  color: #23345c;
+}
+
+/* handwriting */
+.pv-date {
+  font-weight: 700;
+  color: #7a2320;
+}
+.pv-hand .pv-press {
+  font-weight: 700;
+  color: #170d08;
+  text-shadow: 0.5px 0.5px 0 #170d08;
+}
+.pv-hand .pv-big {
+  font-size: 1.3em;
+}
+.pv-hand .pv-slant {
+  font-style: oblique 14deg;
+}
+.pv-hand .pv-ink2 {
+  font-weight: 600;
+  color: #7a1a1c;
+}
+.pv .pv-cap {
+  font: italic 600 0.72em/1.35 var(--body);
+  color: #5e4a39;
+}
+.pv .pv-clip {
+  padding: 14px 16px;
+  font: 800 0.82em/1.25 'Playfair Display', Georgia, serif;
+  background: #e8e0cd;
+  box-shadow: 0 3px 9px rgba(40, 22, 8, 0.45);
+  transform: rotate(-1.2deg);
+}
+
+/* sheets from Nekhara */
+.pv-nekhara {
+  color: #ddd3e2;
+  background: radial-gradient(ellipse at 50% 20%, #3a3044, #1d1724 80%);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(190, 170, 210, 0.3);
+}
+.pv-nekhara h3 {
+  color: #f0e6f4;
+}
+.pv-nekhara .pv-lab {
+  color: #e39a9c;
+}
+.pv-nekhara .pv-row {
+  border-color: rgba(200, 184, 216, 0.25);
+}
+.pv-nekhara .pv-row span {
+  color: #b6a8c0;
+}
+.pv .pv-sig {
+  padding-top: 10px;
+  font-style: italic;
+  text-align: center;
+}
+.pv-name {
+  height: 52px;
+  background:
+    repeating-linear-gradient(97deg, transparent 0 5px, rgba(225, 212, 234, 0.3) 5px 6px, transparent 6px 11px),
+    repeating-linear-gradient(83deg, transparent 0 8px, rgba(10, 6, 14, 0.5) 8px 10px),
+    rgba(150, 134, 160, 0.3);
+}
+.pv-name.ink {
+  font: 700 28px/52px var(--head);
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 6px #000;
+}
+
+/* lists */
+.pv-li {
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  align-items: baseline;
+}
+.pv-gap {
+  padding-left: 0.4em;
+  line-height: 1;
+}
+.pv s {
+  text-decoration-thickness: 2px;
+  text-decoration-color: #8f1c2a;
+}
+.pv .pv-small {
+  padding-left: 1.9em;
+  margin-top: -8px;
+  font-size: calc(var(--fs) * 1.05);
+}

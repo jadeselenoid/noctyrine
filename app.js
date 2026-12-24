@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const KEY = 'noctyrine.v2.';
   // Raise this (and the two ?v= in index.html) after changing files, so browsers fetch the new ones.
-  const VER = '20261225c';
+  const VER = '20261225d';
   const load = (k, d) => {
     try {
       return JSON.parse(localStorage.getItem(KEY + k)) ?? d;
@@ -45,7 +45,7 @@
   const put = k => save(k, keep[k]);
   readState();
 
-  let book, dossier, story, chapters;
+  let book, dossier, story, chapters, papers;
   let view = '',
     tab = 'chapters',
     chapter = null;
@@ -681,7 +681,7 @@
     el.innerHTML = panel(
       '',
       KIND[e.kind],
-      `<h2 lang="id">${sealed ? 'Amplop tersegel' : esc(e.name)}</h2><p class="sub">Found in ${esc(byId(e.from).label)}</p>${sealed ? '<p>The wax has not been broken.</p>' : `<p lang="id">${esc(e.note)}</p>`}<div class="d-act"><button class="btn gold" data-in>${sealed ? 'Break the seal' : 'Inspect'}</button><button class="btn" data-go>Go to where it was found</button></div>`,
+      `<h2 lang="id">${sealed ? 'Amplop tersegel' : esc(e.name)}</h2><p class="sub">Found in ${esc(byId(e.from).label)}</p>${sealed ? '<p>The wax has not been broken.</p>' : `<p lang="id">${esc(e.note)}</p>`}<div class="d-act"><button class="btn gold" data-in>${sealed ? 'Break the seal' : 'Inspect'}</button>${sealed ? '' : previewBtn(e)}<button class="btn" data-go>Go to where it was found</button></div>`,
       sealed ? 'img/kraft.jpg' : e.img,
     );
     wirePanel(el);
@@ -690,12 +690,67 @@
       inspect(e.id);
     };
     el.querySelector('[data-go]').onclick = () => openChapter(e.from, e.at);
+    const pv = el.querySelector('[data-pv]');
+    if (pv)
+      pv.onclick = () => {
+        fx.paper();
+        preview(e.id);
+      };
   };
+
+  // Letters, documents and clippings: what is written on them lives in data/preview.json.
+  // A page opens once the reader has passed the paragraph (from, at) that shows it.
+  const pagesOf = id => (papers && papers[id]) || [];
+  const previewBtn = e => {
+    const all = pagesOf(e.id);
+    if (!all.length) return '';
+    if (all.some(reached)) return '<button class="btn" data-pv>Preview</button>';
+    return `<button class="btn" disabled>Preview</button><p class="sub pv-lock">You can read this once you reach it in ${esc(byId(all[0].from).label)}.</p>`;
+  };
+  const pvText = s => inline(s).replace(/~~(.+?)~~/g, '<s>$1</s>');
+  const pvBar = '<i class="pv-bar" role="img" aria-label="Tidak terbaca"></i>';
+  const PV = {
+    mast: (a, b) => `<div class="pv-mast"><span>${esc(a)}</span><span>${esc(b)}</span></div>`,
+    h: t => `<h3>${pvText(t)}</h3>`,
+    cols: l => `<div class="pv-cols">${l.map(t => `<p>${pvText(t)}</p>`).join('')}</div>`,
+    row: (a, b) => `<div class="pv-row"><span>${esc(a)}</span><b>${b ? pvText(b) : pvBar}</b></div>`,
+    li: (n, t) => `<div class="pv-li"><span>${n}.</span><b>${t ? pvText(t) : pvBar}</b></div>`,
+    gap: () => '<div class="pv-gap" aria-hidden="true">&#8942;</div>',
+    small: (a, b) => `<div class="pv-small"><b>${esc(a)}</b><br>${pvText(b)}</div>`,
+    fig: t => `<figure><div aria-hidden="true">${'<i></i>'.repeat(6)}</div><figcaption>${esc(t)}</figcaption></figure>`,
+    name: n =>
+      reached(n)
+        ? `<div class="pv-name ink">${esc(n.text)}</div>`
+        : '<div class="pv-name" role="img" aria-label="Nama dikerik"></div>',
+  };
+  const preview = (id, shut = closeModal, n = 0) => {
+    const e = dossier.evidence.find(x => x.id === id),
+      all = pagesOf(id),
+      open = all.filter(reached),
+      p = open[n],
+      left = all.length - open.length;
+    if (!p) return;
+    modal(
+      `<span class="eyebrow">Preview</span><h2 id="modal-h" lang="id">${esc(e.name)}</h2>
+      ${open.length > 1 ? `<div class="pv-tabs" lang="id">${open.map((q, i) => `<button data-p="${i}" aria-pressed="${i === n}"${i === n ? ' data-focus' : ''}>${esc(q.tab)}</button>`).join('')}</div>` : ''}
+      <article class="pv pv-${p.kind}" lang="id">${p.body.map(([t, ...a]) => (PV[t] ? PV[t](...a) : `<p class="pv-${t}">${pvText(a[0])}</p>`)).join('')}</article>
+      <p class="pv-ket" lang="id">${pvText(p.ket)}</p>
+      ${left ? `<p class="sub">${left} more ${left > 1 ? 'pages open' : 'page opens'} as you read on.</p>` : ''}
+      <button class="btn" data-x>Close</button>`,
+      true,
+    );
+    act('[data-x]', shut);
+    act('[data-p]', b => {
+      fx.paper();
+      preview(id, shut, +b.dataset.p);
+    });
+  };
+
   const inspect = id => {
     const e = dossier.evidence.find(x => x.id === id),
       sealed = e.kind === 'envelope';
     modal(
-      `<div class="insp"><div class="view-art" id="va"><div class="vobj" id="vo"><div class="vf"><img src="${e.img}" alt="${esc(e.name)}" draggable="false" id="vi"></div><div class="vf back" lang="id"><p>${esc(e.note)}</p></div></div>${sealed ? '<div class="env" id="env"><div class="env-b"><button class="seal" id="seal" aria-label="Break the seal" data-focus>N</button></div></div>' : ''}</div><div style="display:grid;gap:14px"><span class="eyebrow">${KIND[e.kind]}</span><h2 id="modal-h" lang="id">${sealed ? 'Amplop tersegel' : esc(e.name)}</h2><p class="note" id="nt"${sealed ? ' hidden' : ''}>Turn it over to read what is known about it. Drag to move, scroll or pinch to look closer.</p><div class="d-act" id="va-act"${sealed ? ' hidden' : ''}><button class="btn gold" data-f>Turn over</button><button class="btn" data-z="1" aria-label="Zoom in">Zoom +</button><button class="btn" data-z="-1" aria-label="Zoom out">Zoom -</button></div><button class="btn" data-x>Close</button></div></div>`,
+      `<div class="insp"><div class="view-art" id="va"><div class="vobj" id="vo"><div class="vf"><img src="${e.img}" alt="${esc(e.name)}" draggable="false" id="vi"></div><div class="vf back" lang="id"><p>${esc(e.note)}</p></div></div>${sealed ? '<div class="env" id="env"><div class="env-b"><button class="seal" id="seal" aria-label="Break the seal" data-focus>N</button></div></div>' : ''}</div><div style="display:grid;gap:14px"><span class="eyebrow">${KIND[e.kind]}</span><h2 id="modal-h" lang="id">${sealed ? 'Amplop tersegel' : esc(e.name)}</h2><p class="note" id="nt"${sealed ? ' hidden' : ''}>Turn it over to read what is known about it. Drag to move, scroll or pinch to look closer.</p><div class="d-act" id="va-act"${sealed ? ' hidden' : ''}><button class="btn gold" data-f>Turn over</button><button class="btn" data-z="1" aria-label="Zoom in">Zoom +</button><button class="btn" data-z="-1" aria-label="Zoom out">Zoom -</button>${pagesOf(id).some(reached) ? '<button class="btn" data-pv>Preview</button>' : ''}</div><button class="btn" data-x>Close</button></div></div>`,
       true,
     );
     const shut = () => {
@@ -730,6 +785,10 @@
       im.style.transform = `translate(${x}px,${y}px) scale(${z})`;
     };
     act('[data-x]', shut);
+    act('[data-pv]', () => {
+      fx.paper();
+      preview(id, shut);
+    });
     act('[data-f]', b => {
       const f = $('vo').classList.toggle('flip');
       b.textContent = f ? 'Turn back' : 'Turn over';
@@ -2304,13 +2363,17 @@
         fetch('data/cast.json?v=' + VER)
           .then(r => r.json())
           .catch(() => null),
+        fetch('data/preview.json?v=' + VER)
+          .then(r => r.json())
+          .catch(() => null),
       ),
   )
-    .then(([b, d, s, ca]) => {
+    .then(([b, d, s, ca, pv]) => {
       book = b;
       dossier = d;
       story = s;
       cast = ca;
+      papers = pv;
       chapters = b.chapters;
       migrate();
       applySet();

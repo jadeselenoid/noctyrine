@@ -1,0 +1,492 @@
+{
+ "buku-catatan-merah": [
+  {
+   "tab": "Minggu di Wisma",
+   "from": "bab-2",
+   "at": 49,
+   "kind": "hand",
+   "body": [
+    [
+     "p",
+     "Minggu, makan malam di Wisma."
+    ],
+    [
+     "p",
+     "Sasha: \"Topengnya bisa dicuci di mesin cuci, nggak?\""
+    ],
+    [
+     "p",
+     "Tante Melisande: \"Teknologi operasi plastik sekarang sudah sangat maju, lho, Celestine, kalian kok nggak pernah coba?\""
+    ],
+    [
+     "p",
+     "Om Darius: \"Saham turun dua persen, tepat setelah artikel itu terbit.\""
+    ],
+    [
+     "p",
+     "Rey: \"Kasihan juru kameranya.\""
+    ],
+    [
+     "press",
+     "Tante Melisande: \"Darah itu tidak bisa bohong.\" (Kepada Mama.)"
+    ]
+   ],
+   "ket": "Malam ketika Isabelle meminta maaf tiga puluh tujuh kali. Pada kalimat terakhir, tekanannya begitu kuat sampai ujung pulpen nyaris merobek halaman."
+  },
+  {
+   "tab": "Tiga tanggal",
+   "from": "bab-2",
+   "at": 114,
+   "kind": "hand",
+   "body": [
+    [
+     "date",
+     "12 Maret"
+    ],
+    [
+     "p",
+     "Pesta ulang tahun Opa yang ke‑74. Dekat meja minuman, pukul 21.10. Tante Melisande kepada istri Pak Garrick: kasihan pada Mama karena \"harus membesarkan anak yang wajahnya seperti bekas terbakar\"."
+    ],
+    [
+     "date",
+     "27 Agustus"
+    ],
+    [
+     "p",
+     "Ruang kerja Opa. Om Darius kepada Opa: \"Investasi pada pewaris yang cacat adalah investasi pada aset yang terdepresiasi.\""
+    ],
+    [
+     "date",
+     "5 Januari"
+    ],
+    [
+     "p",
+     "Grup percakapan teman kuliah Rey: \"Tidak ada direksi yang mau rapat dengan monster.\" Tiga emoji tertawa."
+    ]
+   ],
+   "ket": "Tiga catatan dari tahun yang berbeda. Isabelle menyebutkannya satu per satu di meja makan, tanpa membuka buku ini."
+  },
+  {
+   "tab": "Setelah pulang",
+   "from": "bab-4",
+   "at": 26,
+   "kind": "hand",
+   "body": [
+    [
+     "p",
+     "Dr. Lucas Verhoeven: \"Bagaimanapun caranya.\""
+    ],
+    [
+     "big",
+     "Kedua kakiku."
+    ],
+    [
+     "clip",
+     "PEWARIS VALMONT DIRAWAT DI RSJ: DARI TOPENG KE KURSI RODA"
+    ],
+    [
+     "p",
+     "\"Udah cacat, gila, lumpuh pula. Paket lengkap.\""
+    ],
+    [
+     "p",
+     "\"Bayangin rapat direksi dipimpin orang yang baru keluar dari RSJ. Saham langsung terjun bebas.\""
+    ],
+    [
+     "p",
+     "\"Katanya dia nyaris bunuh sepupunya pakai pisau. Psikopat beneran.\""
+    ],
+    [
+     "p",
+     "\"Kasihan orang tuanya. Punya anak satu doang, rusak.\""
+    ]
+   ],
+   "ket": "Halaman pertama ditulis pada malam pertama di rumah. Setelah berita itu terbit, Isabelle membaca setiap komentarnya, dan buku ini bertambah tebal setiap malam."
+  },
+  {
+   "tab": "Hotel Valmont Grand",
+   "from": "bab-5",
+   "at": 90,
+   "kind": "hand",
+   "body": [
+    [
+     "p",
+     "Godwin Arlen. Pesta ulang tahun Hotel Valmont Grand, ruang merokok, pukul 22.00."
+    ],
+    [
+     "p",
+     "\"Perusahaan itu bakal dipimpin anak kemarin sore yang baru keluar dari RSJ.\""
+    ],
+    [
+     "p",
+     "\"Namanya juga orang gila, Pak. Mereka memang pintar ngomong.\""
+    ],
+    [
+     "p",
+     "\"Istri saya bilang, kalau topengnya dibuka, mukanya kayak daging yang kelamaan di penggorengan.\""
+    ]
+   ],
+   "ket": "Isabelle menulis nama itu lengkap dengan tanggal, tempat, dan setiap kata, lalu pergi tidur. Ia tidak bisa mengingat apa pun setelah pukul sebelas malam."
+  }
+ ],
+ "artikel-rambut": [
+  {
+   "tab": "Artikel",
+   "from": "bab-5",
+   "at": 141,
+   "kind": "news",
+   "body": [
+    [
+     "mast",
+     "Kriminal",
+     "Ardhapura"
+    ],
+    [
+     "h",
+     "Tiga Kematian, Satu Keanehan: Kenapa Rambut Mereka Memutih?"
+    ],
+    [
+     "cols",
+     [
+      "ARDHAPURA—Tiga orang ditemukan meninggal di tiga sudut kota yang berbeda, dengan selang waktu berminggu-minggu. Mereka tidak saling mengenal, dan kematian mereka tidak pernah dikaitkan satu sama lain.",
+      "Godwin Arlen, pemilik perusahaan konstruksi, ditemukan petugas kebersihan di kamar hotelnya pada pukul 09.10. Rosalind Carvelle ditemukan di mobilnya yang terparkir rapi di garasi rumahnya sendiri, dengan mesin mati dan pintu terkunci dari dalam. Edmund Sorrell, seorang pengusaha, ditemukan di ruang kerjanya.",
+      "Riwayat kesehatan ketiganya cukup untuk menjelaskan sebuah serangan jantung. Namun, ada satu hal yang tidak dijelaskan oleh riwayat kesehatan mana pun.",
+      "Rambut mereka memutih seluruhnya."
+     ]
+    ],
+    [
+     "foot",
+     "Dibaca 400 kali"
+    ]
+   ],
+   "ket": "Ditulis seorang wartawan kriminal muda di sebuah portal kecil. Satu-satunya berita yang mengaitkan ketiga kematian itu."
+  }
+ ],
+ "rekam-medis": [
+  {
+   "tab": "Lembar ketujuh",
+   "from": "bab-13",
+   "at": 3,
+   "kind": "form",
+   "body": [
+    [
+     "stamp",
+     "Salinan"
+    ],
+    [
+     "h",
+     "Catatan Medis"
+    ],
+    [
+     "row",
+     "Asal",
+     "Rumah sakit bersalin"
+    ],
+    [
+     "row",
+     "Nama pasien",
+     "Celestine Valmont"
+    ],
+    [
+     "row",
+     "Nomor rekam medis",
+     null
+    ],
+    [
+     "row",
+     "Tanggal",
+     null
+    ],
+    [
+     "lab",
+     "Catatan dokter jaga"
+    ],
+    [
+     "ink",
+     "Pasien menolak meninggalkan bayi. Reaksi stres akut pascapersalinan. Dirujuk ke bangsal jiwa untuk observasi 6 hari. Suami menolak pemisahan ibu dan bayi. Observasi dihentikan atas permintaan keluarga."
+    ]
+   ],
+   "ket": "Bertanggal dua puluh satu tahun lalu, tahun kelahiran Isabelle. Yang tidak tertulis di sini: selama tiga hari berturut-turut, Celestine menolak melepaskan bayinya dari pelukan."
+  },
+  {
+   "tab": "Berita hari Rabu",
+   "from": "bab-13",
+   "at": 9,
+   "kind": "news",
+   "body": [
+    [
+     "mast",
+     "Rabu",
+     "Pukul 09.14"
+    ],
+    [
+     "h",
+     "IBU PEWARIS VALMONT TERNYATA PERNAH DIRAWAT DI BANGSAL JIWA"
+    ],
+    [
+     "lead",
+     "Gangguan jiwa turunan."
+    ],
+    [
+     "fig",
+     "Salinan catatan medis dari sebuah rumah sakit bersalin."
+    ],
+    [
+     "p",
+     "Kini publik bertanya: apakah kondisi kejiwaan pewaris Valmont Group merupakan warisan dari pihak ibu?"
+    ],
+    [
+     "foot",
+     "342 komentar"
+    ]
+   ],
+   "ket": "Sembilan kata pada judulnya. Isabelle membacanya di koridor fakultas pada pukul 10.52, lalu membaca semua komentarnya, satu per satu, sampai selesai."
+  }
+ ],
+ "lembar-17": [
+  {
+   "tab": "Lembar ke-17",
+   "from": "bab-23",
+   "at": 96,
+   "kind": "nekhara",
+   "body": [
+    [
+     "name",
+     {
+      "from": "bab-33",
+      "at": 163,
+      "text": "Sevrin"
+     }
+    ],
+    [
+     "lab",
+     "Perkara"
+    ],
+    [
+     "p",
+     "Kelalaian menjemput satu jiwa dalam wilayah pesisir utara. Jiwa yang bersangkutan masih menunggu saat perkara ini diputus, tanpa penjemputan dan tanpa gerbang."
+    ],
+    [
+     "lab",
+     "Putusan"
+    ],
+    [
+     "p",
+     "Putusan dijatuhkan oleh pemegang kursi Balairung Penghakiman, pada tahun kedua ia memegangnya: diuraikan separuh, tidak sampai lenyap, lalu diikat pada sisi dalam segala permukaan yang memantul, agar ia ada, tetapi tidak pernah utuh, dan agar ia melihat, tetapi tidak pernah dilihat. Tanpa batas waktu."
+    ]
+   ],
+   "ket": "Tempat nama di bagian paling atas dikerik berkali-kali sampai seratnya naik. Bukan dihapus, bukan pula dibakar."
+  },
+  {
+   "tab": "Surat pengembalian nama",
+   "from": "bab-33",
+   "at": 163,
+   "kind": "nekhara",
+   "body": [
+    [
+     "h",
+     "Surat Penerapan Surut"
+    ],
+    [
+     "row",
+     "Perihal",
+     "Pengembalian nama pada lembar ketujuh belas"
+    ],
+    [
+     "row",
+     "Dasar",
+     "Penghentian praktik pencabutan nama, dua ratus tahun lalu"
+    ],
+    [
+     "row",
+     "Pengaju",
+     "Tiga ratus delapan belas penuai, diwakili Ossian wilayah barat, Maren wilayah muara, dan Corwin wilayah selatan kota Ardhapura"
+    ],
+    [
+     "row",
+     "Yang mengesahkan",
+     "Theron, kepala Aula Catatan"
+    ],
+    [
+     "sig",
+     "Pemegang kursi tidak menandatangani, dan tidak berkeberatan."
+    ]
+   ],
+   "ket": "Empat baris, ditulis Theron dengan pena tulang di meja makan keluarga Ashworth. Setelah itu, ia menulis enam huruf di lembar ketujuh belas."
+  }
+ ],
+ "catatan-lintas": [
+  {
+   "tab": "Tanda-tanda",
+   "from": "bab-24",
+   "at": 38,
+   "kind": "hand",
+   "body": [
+    [
+     "cap",
+     "Kumpulan Putusan Pengadilan Landraad, Jilid IV"
+    ],
+    [
+     "p",
+     "Ilmu hitam Nekhara. Tanda-tanda: jiwa dicabut sebelum penuai tiba; benang tidak terputus, melainkan hilang sampai akar; jenazah kehilangan berat; rambut memutih dalam semalam. Hanya satu tangan yang pernah diizinkan melakukannya."
+    ],
+    [
+     "ink2",
+     "Jangan pernah mengejarnya sendirian."
+    ]
+   ],
+   "ket": "Sampulnya sengaja dibuat membosankan agar tidak ada yang membukanya. Kalimat terakhir ditambahkan bertahun-tahun kemudian dengan tinta yang berbeda."
+  },
+  {
+   "tab": "Kalimat Kakek",
+   "from": "bab-24",
+   "at": 125,
+   "kind": "hand",
+   "body": [
+    [
+     "big",
+     "Hakim yang paling berbahaya bukan yang kejam, melainkan yang sedang membuktikan sesuatu."
+    ]
+   ],
+   "ket": "Ditulis oleh kakek Ravenna. Ravenna baru mengerti artinya pada malam Isabelle memanggil Grevil."
+  },
+  {
+   "tab": "Halaman terlipat",
+   "from": "bab-25",
+   "at": 101,
+   "kind": "hand",
+   "body": [
+    [
+     "slant",
+     "Yang diurai separuh tidak mati dan tidak hidup. Ia tinggal di sisi dalam dari segala yang mengembalikan cahaya. Jangan berbicara kepadanya. Jangan berdiri sendirian di depannya. Jangan pernah mengejarnya sendirian."
+    ],
+    [
+     "ink2",
+     "Dia sudah mengejar."
+    ]
+   ],
+   "ket": "Tulisan yang miring tajam berasal dari kehidupan ketiga. Tinta kalimat di bawahnya jauh lebih baru."
+  }
+ ],
+ "daftar-41": [
+  {
+   "tab": "Daftar",
+   "from": "bab-27",
+   "at": 6,
+   "kind": "list",
+   "body": [
+    [
+     "h",
+     "Riset Perbandingan Kelalaian Profesional"
+    ],
+    [
+     "li",
+     1,
+     null
+    ],
+    [
+     "li",
+     2,
+     null
+    ],
+    [
+     "li",
+     3,
+     null
+    ],
+    [
+     "gap"
+    ],
+    [
+     "li",
+     29,
+     null
+    ],
+    [
+     "li",
+     30,
+     "Bertram Ashworth"
+    ],
+    [
+     "li",
+     31,
+     "Celestine Valmont"
+    ],
+    [
+     "li",
+     32,
+     null
+    ],
+    [
+     "gap"
+    ],
+    [
+     "li",
+     41,
+     null
+    ]
+   ],
+   "ket": "Empat puluh satu orang yang pernah membuat seseorang menunggu sesuatu yang tidak pernah datang. Nama ke-30 ditulis Ravenna. Nama ke-31 ditulis Isabelle."
+  }
+ ],
+ "map-ketiga": [
+  {
+   "tab": "Halaman terakhir",
+   "from": "bab-31",
+   "at": 86,
+   "kind": "list",
+   "body": [
+    [
+     "ink",
+     "Yang masih mungkin jadi berikutnya. Berdasarkan pola kelalaian yang tidak dituntut.—B.A."
+    ],
+    [
+     "li",
+     1,
+     null
+    ],
+    [
+     "li",
+     2,
+     null
+    ],
+    [
+     "li",
+     3,
+     null
+    ],
+    [
+     "li",
+     4,
+     null
+    ],
+    [
+     "li",
+     5,
+     null
+    ],
+    [
+     "li",
+     6,
+     null
+    ],
+    [
+     "li",
+     7,
+     "Celestine Dumaine Valmont"
+    ],
+    [
+     "li",
+     8,
+     "~~Bertram Ashworth~~"
+    ],
+    [
+     "small",
+     "Bertram Ashworth",
+     "tetap masukkan. jujur itu termasuk kepada diri sendiri."
+    ]
+   ],
+   "ket": "Lembar terakhir di map ketiga, satu-satunya yang bukan berkas. Isabelle membacanya di ruang kerja Bertram, beberapa jam setelah kematiannya."
+  }
+ ]
+}
