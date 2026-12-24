@@ -1162,115 +1162,164 @@
     wirePanel($('sd'));
   };
   let cast = null,
-    castSel = '';
+    castSel = '',
+    castForm = '';
   const castAll = () => (cast ? (cast.featured || []).concat(cast.others || []) : []);
-  const castOpen = c => begun(c.from);
   const castFind = id => castAll().find(c => c.id === id);
   const mono = n => esc((n.replace(/[^A-Za-z]/g, '')[0] || '?').toUpperCase());
+  // People shown on the page: one card per person, with their other forms behind buttons
+  const castPeople = () => {
+    const all = castAll().filter(c => begun(c.from));
+    return all
+      .filter(c => !c.of || !begun(castFind(c.of) ? castFind(c.of).from : ''))
+      .map(c => ({ c, forms: [c].concat(all.filter(f => f.of === c.id)) }));
+  };
+  const castPos = hx => Math.round((2 * (hx ?? 0.5) - 0.5) * 100);
+  const castThumb = ({ c, forms }) =>
+    `<button class="ct${c.img ? '' : ' noart'}" data-c="${c.id}" aria-label="${esc(c.name)}"${
+      c.img ? ` style="--img:url(${c.img});--x:${castPos(c.hx)}%"` : ''
+    }><span class="ct-art" aria-hidden="true">${c.img ? '' : `<i>${mono(c.name)}</i>`}</span><span class="ct-nm" lang="id">${esc(c.name)}</span>${
+      forms.length > 1 ? `<span class="ct-n" aria-hidden="true">${forms.length} wujud</span>` : ''
+    }</button>`;
   const pageCast = () => {
-    const all = castAll(),
-      big = (cast ? cast.featured || [] : []).filter(castOpen),
-      small = (cast ? cast.others || [] : []).filter(castOpen),
-      n = big.length + small.length;
-    if (!castSel || !castOpen(castFind(castSel) || { from: '' })) castSel = (big[0] || small[0] || {}).id || '';
-    $('hub').innerHTML =
-      `<div class="hub-head"><h1 class="h-title">Characters</h1><p>${n} of ${all.length} revealed</p></div><div class="cols2"><div class="list">${
-        n
-          ? `<div class="faces">${big
-              .map(
-                c =>
-                  `<button class="slot face" data-c="${c.id}" style="background-image:url(${c.img})" aria-label="${esc(c.name)}"><span class="nm">${esc(c.name)}</span></button>`,
-              )
-              .join('')}</div>${
-              small.length
-                ? `<p class="sec">Also in the file</p><div class="faces mini">${small
-                    .map(
-                      c =>
-                        `<button class="slot face noart" data-c="${c.id}" aria-label="${esc(c.name)}"><i>${mono(c.name)}</i><span class="nm">${esc(c.name)}</span></button>`,
-                    )
-                    .join('')}</div>`
-                : ''
-            }`
-          : '<p class="empty">People appear here as you read the chapters they step into.</p>'
-      }</div><aside class="detail frame" id="cd"></aside></div>`;
+    const ppl = castPeople(),
+      big = ppl.filter(p => p.c.img),
+      small = ppl.filter(p => !p.c.img),
+      all = castAll(),
+      n = all.filter(c => begun(c.from)).length;
+    if (!ppl.some(p => p.c.id === castSel)) {
+      castSel = ppl.length ? ppl[0].c.id : '';
+      castForm = '';
+    }
+    $('hub').innerHTML = `<div class="hub-head"><h1 class="h-title">Characters</h1><p>${n} of ${all.length} revealed</p></div>${
+      ppl.length
+        ? `<div class="cast-wrap"><section class="cs" id="cs" aria-live="polite"></section><div class="ct-rail main" role="list">${big.map(castThumb).join('')}</div></div>${
+            small.length ? `<p class="sec">Also in the file</p><div class="ct-rail mini" role="list">${small.map(castThumb).join('')}</div>` : ''
+          }`
+        : '<p class="empty">People appear here as you read the chapters they step into.</p>'
+    }`;
     $('hub')
       .querySelectorAll('[data-c]')
       .forEach(b => {
         b.onclick = () => {
           castSel = b.dataset.c;
+          castForm = '';
           fx.move();
-          castDetail();
-          sheet(true);
+          castStage(true);
         };
       });
-    castDetail();
+    castStage(false);
   };
-  const castDetail = () => {
-    const c = castFind(castSel),
-      el = $('cd');
-    document.querySelectorAll('.faces .slot').forEach(s => s.classList.toggle('sel', s.dataset.c === castSel));
-    if (!c || !castOpen(c)) {
-      el.innerHTML = panel(
-        'potret',
-        'Characters',
-        '<h2>No one yet</h2><p>Start reading. Everyone you meet is kept here, with what is known about them.</p>',
-      );
-      wirePanel(el);
-      return;
+  const castStage = scroll => {
+    const el = $('cs');
+    if (!el) return;
+    const ppl = castPeople(),
+      k = ppl.findIndex(p => p.c.id === castSel),
+      pp = ppl[k];
+    if (!pp) return;
+    const f = pp.forms.find(x => x.id === castForm) || pp.forms[0];
+    castForm = f.id;
+    document.querySelectorAll('.ct').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === castSel));
+    const meta = f.meta ? f.meta.split(' · ') : [],
+      body = (Array.isArray(f.body) ? f.body : [f.body]).map(t => `<p>${esc(t)}</p>`).join(''),
+      ch = byId(f.from);
+    const NAV =
+      ppl.length > 1
+        ? `<button class="cs-nav cs-prev" data-d="-1" aria-label="Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button class="cs-nav cs-next" data-d="1" aria-label="Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`
+        : '';
+    el.innerHTML = `<div class="cs-art${f.img ? '' : ' noart'}" style="--r:${f.r || 1.25}">${
+      f.img
+        ? `<img src="${f.img}" alt="${esc(f.name)}" style="--hx:${(f.hx ?? 0.5) * 100}%" draggable="false">`
+        : `<i class="cs-mono" aria-hidden="true">${mono(f.name)}</i>`
+    }${NAV}</div><div class="cs-text" lang="id"><span class="eyebrow">${esc(f.kicker || '')}</span><h2 class="cs-name">${esc(f.name)}</h2>${
+      pp.forms.length > 1
+        ? `<div class="cs-forms" role="group" aria-label="Wujud">${pp.forms
+            .map(
+              x =>
+                `<button class="cs-form" data-f="${x.id}" aria-pressed="${x.id === f.id}"><b>${esc(x.tag || x.name)}</b>${
+                  x.sub ? `<small>${esc(x.sub)}</small>` : ''
+                }</button>`,
+            )
+            .join('')}</div>`
+        : ''
+    }${meta.length ? `<ul class="cs-meta">${meta.map(m => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}<div class="cs-body">${body}</div>${
+      ch ? `<p class="cs-first" lang="en">First seen in <button data-go>${esc(ch.label)}${ch.title ? `, <span lang="id">${esc(ch.title)}</span>` : ''}</button></p>` : ''
+    }</div>`;
+    el.querySelectorAll('[data-f]').forEach(b => {
+      b.onclick = () => {
+        castForm = b.dataset.f;
+        fx.move();
+        castStage(false);
+      };
+    });
+    el.querySelectorAll('[data-d]').forEach(b => {
+      b.onclick = () => {
+        const q = ppl[(k + +b.dataset.d + ppl.length) % ppl.length];
+        castSel = q.c.id;
+        castForm = '';
+        fx.move();
+        castStage(false);
+        const t = document.querySelector(`.ct[data-c="${castSel}"]`);
+        if (t) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: set.motion === 'on' ? 'smooth' : 'auto' });
+      };
+    });
+    const go = el.querySelector('[data-go]');
+    if (go) go.onclick = () => openChapter(f.from, keep.pos[f.from] || 0);
+    if (set.motion === 'on') {
+      el.classList.remove('in');
+      void el.offsetWidth;
+      el.classList.add('in');
     }
-    const body = (Array.isArray(c.body) ? c.body : [c.body]).map(t => `<p lang="id">${esc(t)}</p>`).join('');
-    el.innerHTML = `<div class="d-scroll"><div class="d-art tall${c.img ? '' : ' noart'}"${
-      c.img ? ` style="background-image:url(${c.img})"` : ''
-    }>${c.img ? '' : `<i class="mono">${mono(c.name)}</i>`}<span class="eyebrow">${esc(c.kicker)}</span></div><div class="d-body"><h2 lang="id">${esc(
-      c.name,
-    )}</h2>${c.meta ? `<p class="sub">${esc(c.meta)}</p>` : ''}${body}<div class="d-act"><button class="btn" data-go>First appears in ${esc(
-      byId(c.from) ? byId(c.from).label : '',
-    )}</button><button class="btn d-close" data-close>Close</button></div></div></div>`;
-    wirePanel(el);
-    el.querySelector('[data-go]').onclick = () => openChapter(c.from, keep.pos[c.from] || 0);
+    if (scroll && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: set.motion === 'on' ? 'smooth' : 'auto' });
   };
   const PAGES = { chapters: pageChapters, cast: pageCast, map: pageMap, evidence: pageEvidence, settings: pageSettings };
 
-  const WRIT =
-    /(menulis|menuliskan|ditulis|tertulis|tulisan|bertuliskan|surat|catatan|kertas|pena|tinta|mengetik|diketik|terukir|tercetak|dicetak|berbunyi|pesan|nota|memo|papan|amplop|coretan|menandatangani|mengirim|dikirim|membalas|isinya)/i;
-  const PHONE = /(pesan|ponsel|sms|chat|grup|mengetik|mengirim|dikirim|membalas|balas)/i;
-  const PAPERY = /(surat|papan|buku|lembar|gulungan|batu|dinding|prasasti|tata cara|peraturan)/i;
-  const SCREEN = /(layar|laptop|komputer|surel|e-?mail|tercetak|dicetak|diketik|mesin tik|huruf tebal)/i;
-  const MINE = /isabelle[^:]{0,30}?(mengetik|mengirim|membalas|menulis)/i;
-  const TOTHEM = /(kepada|untuk|dari)\s+[A-Z]/;
+  // Notes and phone messages are marked directly in data/bab-*.json:
+  //   ["note", body, "hand" | "type" | "print", lead]
+  //   ["msg", body, who, "me" | "", lead, app]
+  // A line written as **Name:** *text* is still read as a message for new chapters.
   const decorate = c => {
     if (c.deco) return c;
     c.deco = 1;
-    const src = c.items.map(it => (it[0] === 'p' && it.length > 1 ? String(it[1]).trim() : ''));
-    c.items = c.items.map((it, i) => {
-      const t = src[i];
-      if (!t) return it;
-      let m = t.match(/^\*\*([^*:]{1,40}):\*\*\s*\*([\s\S]+)\*$/);
-      if (m) return ['msg', m[2].trim(), m[1].trim(), /isabelle/i.test(m[1]) ? 'me' : '', ''];
-      m = t.match(/^([^*]{6,300}?:)\s*\*([^*]+)\*$/);
-      let lead = '',
-        body = '';
-      if (m && WRIT.test(m[1])) {
-        lead = m[1].trim();
-        body = m[2].trim();
-      } else if (/^\*[^*]+\*$/.test(t) && i && src[i - 1].endsWith(':') && WRIT.test(src[i - 1])) {
-        lead = '';
-        body = t.slice(1, -1).trim();
-        if (PHONE.test(src[i - 1]) && !PAPERY.test(src[i - 1]))
-          return ['msg', body, '', MINE.test(src[i - 1]) && !TOTHEM.test(src[i - 1]) ? 'me' : '', ''];
-        return ['note', body, SCREEN.test(src[i - 1]) ? 'type' : 'hand', ''];
-      } else return it;
-      if (PHONE.test(lead) && !PAPERY.test(lead))
-        return ['msg', body, '', MINE.test(lead) && !TOTHEM.test(lead) ? 'me' : '', lead];
-      return ['note', body, SCREEN.test(lead) ? 'type' : 'hand', lead];
+    c.items = c.items.map(it => {
+      if (it[0] !== 'p') return it;
+      const m = String(it[1])
+        .trim()
+        .match(/^\*\*([^*:]{1,40}):\*\*\s*\*([\s\S]+)\*$/);
+      return m ? ['msg', m[2].trim(), m[1].trim(), /isabelle/i.test(m[1]) ? 'me' : '', '', m[1].trim()] : it;
     });
     return c;
   };
   const leadHTML = l => (l ? `<p class="lead">${inline(l)}</p>` : '');
-  const noteHTML = (body, kind) =>
-    `<div class="pnote ${kind === 'type' ? 'type' : 'hand'}"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i><p>${inline(body)}</p></div>`;
-  const msgHTML = (body, who, me) =>
-    `<div class="chat${me ? ' me' : ''}"><div class="bub">${who ? `<b>${esc(who)}</b>` : ''}<span>${inline(body)}</span></div></div>`;
+  const lines = body =>
+    String(body)
+      .split('\n')
+      .map(l => `<p>${inline(l)}</p>`)
+      .join('');
+  const noteHTML = (bodies, kind, ids = []) =>
+    `<div class="pnote ${kind === 'type' || kind === 'print' ? kind : 'hand'}">${
+      kind === 'print' ? '' : '<i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i>'
+    }${[]
+      .concat(bodies)
+      .map((x, k) => `<div class="pn-l${ids[k] === 'old' ? ' old' : ''}"${ids[k] && ids[k] !== 'old' ? ` data-i="${ids[k]}"` : ''}>${lines(x)}</div>`)
+      .join('')}</div>`;
+  const PHAPP = { Catatan: 'notes', 'Kolom komentar': 'feed' };
+  const phoneHTML = (msgs, app, old = 0) => {
+    const mode = PHAPP[app] || 'chat',
+      ini = esc((String(app || '?').replace(/[^A-Za-z]/g, '')[0] || '?').toUpperCase());
+    return `<div class="phone ph-${mode}" role="group" aria-label="${esc(app || 'Pesan')}"><div class="ph-top"><i class="ph-pill" aria-hidden="true"></i>${
+      mode === 'chat' ? `<span class="ph-av" aria-hidden="true">${ini}</span>` : ''
+    }<b>${esc(app || 'Pesan')}</b></div><div class="ph-body">${msgs
+      .map((m, k) => {
+        const cls = (k < old ? ' old' : '') + (m.me ? ' me' : ''),
+          di = m.i !== undefined && k ? ` data-i="${m.i}"` : '';
+        if (mode === 'notes') return `<div class="ph-line${cls}"${di}>${lines(m.x)}</div>`;
+        if (mode === 'feed')
+          return `<div class="ph-cmt${cls}"${di}><span class="ph-av" aria-hidden="true"></span><div><b>Anonim</b>${lines(m.x)}</div></div>`;
+        return `<div class="chat${cls}"${di}><div class="bub">${m.who ? `<b>${esc(m.who)}</b>` : ''}<span>${inline(m.x)}</span></div></div>`;
+      })
+      .join('')}</div></div>`;
+  };
 
   const getChapter = id =>
     cache[id] ||
@@ -1419,8 +1468,18 @@
       }
       if (it[0] === 'h') out.push({ t: 'h', i, x: it[1] });
       else if (it[0] === 'q') out.push({ t: 'q', i, x: it[1] });
-      else if (it[0] === 'note') out.push({ t: 'note', i, x: it[1], k: it[2], lead: it[3] });
-      else if (it[0] === 'msg') out.push({ t: 'msg', i, x: it[1], who: it[2], me: it[3], lead: it[4] });
+      else if (it[0] === 'note') {
+        const prev = [];
+        for (let j = i - 1; j >= 0 && c.items[j][0] === 'note' && c.items[j][2] === it[2]; j--) prev.unshift(c.items[j][1]);
+        out.push({ t: 'note', i, x: it[1], k: it[2], lead: prev.length ? '' : it[3], prev });
+      } else if (it[0] === 'msg') {
+        const prev = [];
+        for (let j = i - 1; j >= 0 && c.items[j][0] !== 'hr' && prev.length < 5; j--) {
+          const o = c.items[j];
+          if (o[0] === 'msg' && (o[5] || '') === (it[5] || '')) prev.unshift({ x: o[1], who: o[5] ? '' : o[2], me: o[3] });
+        }
+        out.push({ t: 'msg', i, x: it[1], who: it[5] ? '' : it[2], me: it[3], lead: it[4], app: it[5] || it[2] || '', prev });
+      }
       else {
         const who = speaker(it[1]);
         split(it[1]).forEach(x => out.push({ t: 'p', i, x, who }));
@@ -1470,7 +1529,7 @@
     if (!cps || set.motion !== 'on') return end();
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT),
       ns = [];
-    while (w.nextNode()) ns.push(w.currentNode);
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest('.old')) ns.push(w.currentNode);
     const rows = ns.map(n => {
         const h = document.createElement('span'),
           s = n.nodeValue;
@@ -1566,10 +1625,18 @@
         openHub('chapters');
       };
     } else if (b.t === 'note' || b.t === 'msg') {
-      $('plate').textContent = b.t === 'msg' ? b.who || '' : '';
-      type($('dlg-text'), leadHTML(b.lead) + (b.t === 'note' ? noteHTML(b.x, b.k) : msgHTML(b.x, '', b.me)), () => {
-        if (b.e) collect(b.e);
-      });
+      $('plate').textContent = '';
+      type(
+        $('dlg-text'),
+        leadHTML(b.lead) +
+          (b.t === 'note'
+            ? noteHTML(b.prev.concat(b.x), b.k, b.prev.map(() => 'old'))
+            : phoneHTML(b.prev.concat({ x: b.x, who: b.who, me: b.me }), b.app, b.prev.length)),
+        () => {
+          if (b.e) collect(b.e);
+        },
+      );
+      if (b.prev.length) $('dlg-text').scrollTop = $('dlg-text').scrollHeight;
     } else {
       $('plate').textContent = b.who || '';
       type($('dlg-text'), b.t === 'q' ? b.x.map(l => `<p class="q">${inline(l)}</p>`).join('') : inline(b.x), () => {
@@ -1622,10 +1689,35 @@
             ? `<figure data-i="${i}"><div style="background-image:url(${bgOf(sceneAt(c.id, i))})"></div></figure>`
             : '';
         if (it[0] === 'hr') return pre + `<hr data-i="${i}">`;
-        if (it[0] === 'note')
-          return pre + `<div class="piece" data-i="${i}">${leadHTML(it[3])}${noteHTML(it[1], it[2])}</div>`;
-        if (it[0] === 'msg')
-          return pre + `<div class="piece" data-i="${i}">${leadHTML(it[4])}${msgHTML(it[1], it[2], it[3])}</div>`;
+        if (it[0] === 'note') {
+          const pv = c.items[i - 1];
+          if (pv && pv[0] === 'note' && pv[2] === it[2]) return '';
+          const run = [i];
+          while (c.items[run[run.length - 1] + 1] && c.items[run[run.length - 1] + 1][0] === 'note' && c.items[run[run.length - 1] + 1][2] === it[2])
+            run.push(run[run.length - 1] + 1);
+          return (
+            pre +
+            `<div class="piece" data-i="${i}">${leadHTML(it[3])}${noteHTML(
+              run.map(k => c.items[k][1]),
+              it[2],
+              run.map((k, n) => (n ? k : '')),
+            )}</div>`
+          );
+        }
+        if (it[0] === 'msg') {
+          const app = it[5] || it[2] || '',
+            same = o => o && o[0] === 'msg' && (o[5] || o[2] || '') === app && !o[4];
+          if (same(c.items[i - 1]) && !it[4]) return '';
+          const run = [i];
+          while (same(c.items[run[run.length - 1] + 1])) run.push(run[run.length - 1] + 1);
+          return (
+            pre +
+            `<div class="piece" data-i="${i}">${leadHTML(it[4])}${phoneHTML(
+              run.map(k => ({ x: c.items[k][1], who: c.items[k][5] ? '' : c.items[k][2], me: c.items[k][3], i: k })),
+              app,
+            )}</div>`
+          );
+        }
         if (it[0] === 'h') return pre + `<h3 data-i="${i}">${inline(it[1])}</h3>`;
         if (it[0] === 'q')
           return pre + `<blockquote class="q" data-i="${i}">${it[1].map(l => `<p>${inline(l)}</p>`).join('')}</blockquote>`;
