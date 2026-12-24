@@ -50,7 +50,7 @@
    ],
    "hx": 0.453,
    "tag": "Ravenna",
-   "c": 0.115,
+   "c": 0.1015,
    "hd": 0.195,
    "sym": "scales",
    "lit": "img/cast/lit/ravenna.webp"
@@ -69,11 +69,11 @@
    "hx": 0.5,
    "of": "ravenna",
    "tag": "Vharrein",
-   "c": 0.1,
+   "c": 0.098,
    "hd": 0.19,
    "sym": "scythe",
    "lit": "img/cast/lit/vharrein.webp",
-   "z": 0.94
+   "z": 0.885
   },
   {
    "id": "morvaine",
@@ -103,11 +103,12 @@
     "Kerangka setinggi hampir dua meter, berjas hitam berekor, dengan kacamata berlensa satu yang memberi kesan berwibawa. Ia satu-satunya yang menyaksikan malam Nephtys menitis.",
     "Selama dua puluh satu tahun ia duduk membungkuk di tepi Kolam Arwah dengan mahkota perak hitam di pangkuannya, menunggu. Batu delima pada mahkota itu berpendar makin terang setiap kali Nephtys memakai kuasanya di dunia atas."
    ],
-   "hx": 0.53,
+   "hx": 0.505,
    "c": 0.01,
    "hd": 0.19,
    "sym": "crown",
-   "lit": "img/cast/lit/grevil.webp"
+   "lit": "img/cast/lit/grevil.webp",
+   "lx": 0.487
   },
   {
    "id": "theron",
@@ -158,7 +159,8 @@
    "c": 0.02,
    "hd": 0.19,
    "sym": "arch",
-   "lit": "img/cast/lit/alderic.webp"
+   "lit": "img/cast/lit/alderic.webp",
+   "z": 0.88
   },
   {
    "id": "sevrin",
@@ -210,7 +212,7 @@
    "hd": 0.165,
    "sym": "rain",
    "lit": "img/cast/lit/marenne.webp",
-   "z": 0.74
+   "z": 0.68
   },
   {
    "id": "celestine",
