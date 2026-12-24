@@ -2936,9 +2936,16 @@ html:not(.motion) * {
   }
   .cs-text {
     padding: 0;
-    max-height: clamp(440px, 66vh, 700px);
+  }
+  .cs {
+    align-items: start;
+  }
+  /* The character page is one long page: it scrolls as a whole on laptops too. */
+  .hub.casthub {
+    display: block;
     overflow-y: auto;
     scrollbar-width: thin;
+    scrollbar-color: var(--gold3) transparent;
   }
 }
 @media (min-width: 1100px) {

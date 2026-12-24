@@ -13,7 +13,7 @@
    ],
    "hx": 0.468,
    "tag": "Isabelle",
-   "c": 0.02,
+   "c": 0.0149,
    "hd": 0.22,
    "sym": "nephtys",
    "lit": "img/cast/lit/isabelle.webp"
@@ -32,10 +32,11 @@
    "hx": 0.543,
    "of": "isabelle",
    "tag": "Nephtys",
-   "c": 0.03,
+   "c": 0.0078,
    "hd": 0.2,
    "sym": "nephtys",
-   "lit": "img/cast/lit/nephtys.webp"
+   "lit": "img/cast/lit/nephtys.webp",
+   "z": 0.9
   },
   {
    "id": "ravenna",

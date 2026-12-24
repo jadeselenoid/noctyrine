@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const KEY = 'noctyrine.v2.';
   // Raise this (and the two ?v= in index.html) after changing files, so browsers fetch the new ones.
-  const VER = '20261225';
+  const VER = '20261225c';
   const load = (k, d) => {
     try {
       return JSON.parse(localStorage.getItem(KEY + k)) ?? d;
@@ -506,12 +506,39 @@
         k => `<button class="tab" data-t="${k}"${k === t ? ' aria-current="page"' : ''}>${I[k]}${tabLabel(k)}</button>`,
       ).join('');
       $('hub-resume').hidden = !started();
-      $('hub').className = 'hub' + (t === 'map' ? ' maphub' : '');
+      $('hub').className = 'hub' + (t === 'map' ? ' maphub' : t === 'cast' ? ' casthub' : '');
       $('hub').scrollTop = 0;
       show('hub');
       if (t === 'cast') castView = 'list';
       PAGES[t]();
     });
+  // On wide screens the list scrolls, not the page. Let the wheel and the keys work from anywhere on it.
+  const canScroll = (el, dy) => {
+    const o = getComputedStyle(el).overflowY;
+    return (
+      (o === 'auto' || o === 'scroll') &&
+      (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)
+    );
+  };
+  const hubScroller = dy => [$('hub'), ...$('hub').querySelectorAll('.list, .d-scroll')].find(el => canScroll(el, dy));
+  $('v-hub').addEventListener(
+    'wheel',
+    e => {
+      if (tab === 'map' || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      for (let el = e.target; el && el !== document.body; el = el.parentElement) if (canScroll(el, e.deltaY)) return;
+      const el = hubScroller(e.deltaY);
+      if (el) el.scrollTop += e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? el.clientHeight : 1);
+    },
+    { passive: true },
+  );
+  const hubKey = (k, btn) => {
+    if (tab === 'map') return false;
+    const dy = { ArrowDown: 1, PageDown: 1, End: 1, ArrowUp: -1, PageUp: -1, Home: -1 }[k] || (k === ' ' && !btn ? 1 : 0),
+      el = dy && hubScroller(dy);
+    if (!el) return false;
+    el.scrollTop += dy * (k.startsWith('Arrow') ? 60 : k === 'End' || k === 'Home' ? el.scrollHeight : el.clientHeight * 0.85);
+    return true;
+  };
   $('tablist').onclick = e => {
     const b = e.target.closest('[data-t]');
     if (b && b.dataset.t !== tab) {
@@ -2165,7 +2192,7 @@
           const again = [...document.querySelectorAll('.hub .row')].find(x => (x.dataset.id || x.dataset.q) === key);
           (again || n).focus();
         }
-      }
+      } else if (hubKey(k, btn)) e.preventDefault();
     } else if (view === 'play') {
       if (k === 'Escape') return pause();
       if (k === 's') return saveHere();
