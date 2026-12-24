@@ -1179,7 +1179,7 @@
   // Same head size and the same crown line for every portrait; objects (a throne, a mirror) are framed whole.
   const castFig = (c, head, crown, objS, objTop) => {
     const obj = c.obj || !c.hd,
-      sc = obj ? objS : head / c.hd,
+      sc = (obj ? objS : head / c.hd) * (c.z || 1),
       top = obj ? objTop : crown - c.c * sc;
     return `--s:${sc.toFixed(3)};--top:${top.toFixed(3)};--hx:${((c.hx ?? 0.5) * 100).toFixed(1)}%`;
   };

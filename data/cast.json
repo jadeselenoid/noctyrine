@@ -11,7 +11,7 @@
     "Cucu sulung keluarga Valmont, pewaris tunggal Valmont Group, dan mahasiswa Fakultas Hukum Universitas Ardhapura. Separuh wajah kirinya cacat sejak lahir—dari pelipis sampai dagu, kulitnya berkerut dan keunguan gelap dengan guratan halus yang menyebar seperti retakan pada porselen tua—sedangkan separuh kanannya disebut separuh wajah tercantik di seluruh Ardhapura. Sejak berumur enam tahun ia menutupi sisi kiri itu dengan topeng porselen tipis bertepi ukiran sulur, diikat tali satin di belakang kepala.",
     "Rambutnya hitam, lurus, dan tebal sampai ke pinggang; kulitnya putih cenderung pucat; matanya cokelat gelap sampai sesuatu memicunya, lalu berubah merah delima dengan lingkaran emas yang berpendar perlahan di sekeliling pupil. Sejak dosis obat suntiknya digandakan di Wisma Embun, ia lumpuh dari pinggang ke bawah dan memakai kursi roda permanen. Di jari manis tangan kanannya melingkar Cincin Pewaris Valmont, emas putih berukir akar beringin dengan batu delima merah tua di tengahnya."
    ],
-   "hx": 0.474,
+   "hx": 0.468,
    "tag": "Isabelle",
    "c": 0.02,
    "hd": 0.22,
@@ -29,7 +29,7 @@
     "Putri Morvaine, Penguasa Senja, dan Elysandre, Dewi Fajar. Ia memegang kursi penghakiman Nekhara selama 412 tahun sebelum menitis lewat Kolam Arwah pada satu malam hujan di Ardhapura. Rupanya adalah rupa Isabelle tanpa cacat: satu wajah utuh dari sisi ke sisi, tanpa topeng.",
     "Matanya merah delima dengan lingkaran emas yang berpendar di sekeliling pupil—warna senja dari ayahnya dan warna fajar dari ibunya dalam satu wajah—dan itulah yang membuat para dewa mundur selangkah pada malam kelahirannya. Rambutnya sehitam tinta sampai ke pinggang, kulitnya pucat seperti cahaya bulan yang tak pernah dikenal kerajaan itu, dan gaun merah anggurnya terhampar di anak tangga singgasana seperti genangan darah yang mengering dengan anggun. Mahkota tipis dari perak hitam berbatu delima ia lepas sebelum menitis; Grevil menyimpannya selama dua puluh satu tahun."
    ],
-   "hx": 0.54,
+   "hx": 0.543,
    "of": "isabelle",
    "tag": "Nephtys",
    "c": 0.03,
@@ -48,10 +48,10 @@
     "Putri Bertram Ashworth, Kepala Kejaksaan Tinggi Ardhapura, dan mahasiswa seangkatan Isabelle di Fakultas Hukum. Tinggi, jauh lebih tinggi daripada kebanyakan perempuan di ruangan yang sama. Rambutnya hitam lurus sebahu dengan potongan tajam, seolah-olah setiap helainya sudah diberi tahu di mana harus berada; kulitnya pucat dan matanya kelabu dingin seperti langit sebelum badai.",
     "Di pesta penobatan pewaris, ia satu-satunya tamu yang bergaun hitam sederhana tanpa satu pun perhiasan. Yang tercium darinya bukan parfum, melainkan aroma tanah basah setelah hujan bercampur sesuatu yang dingin dan logam, seperti udara di dalam gua—bau Nekhara, yang juga ia cium samar pada Isabelle. Ingatan lintas-kehidupannya kembali sekaligus pada usia dua belas tahun; ini kehidupan kedelapannya, selalu sebagai anak penegak hukum."
    ],
-   "hx": 0.449,
+   "hx": 0.453,
    "tag": "Ravenna",
-   "c": 0.12,
-   "hd": 0.21,
+   "c": 0.115,
+   "hd": 0.195,
    "sym": "scales",
    "lit": "img/cast/lit/ravenna.webp"
   },
@@ -66,13 +66,14 @@
     "Nama kerja Ravenna di Nekhara, artinya “yang tidak pernah terlambat” dalam bahasa tua kerajaan itu; ia sendiri yang memilihnya 401 tahun lalu. Penuai dilarang memakai nama manusianya saat bertugas, karena nama asli bisa dipakai untuk mengikat, dan di Nekhara tak ada yang memanggilnya Ravenna.",
     "Ia melepas wujud manusianya seperti orang melepas mantel basah, dan yang melangkah keluar adalah sosok berjubah kerja penuai yang tidak basah oleh hujan, dengan mata yang tidak lagi memantulkan apa pun. Sabitnya muncul dari bayangannya: gagang panjang hitam legam dan mata sabit melengkung yang berkilau pucat seperti cahaya bulan yang membeku. Dalam wujud ini ia berpindah lewat bayangan dan tidak terlihat oleh manusia. Tiga keterlambatan dalam setahun terakhir adalah yang pertama sepanjang sejarah kerjanya."
    ],
-   "hx": 0.404,
+   "hx": 0.5,
    "of": "ravenna",
    "tag": "Vharrein",
    "c": 0.1,
    "hd": 0.19,
    "sym": "scythe",
-   "lit": "img/cast/lit/vharrein.webp"
+   "lit": "img/cast/lit/vharrein.webp",
+   "z": 0.94
   },
   {
    "id": "morvaine",
@@ -85,7 +86,7 @@
     "Dewa Kematian dan penguasa Nekhara. Jubah hitamnya tidak bergerak meski ada angin, dan matanya tidak berwarna. Singgasananya di Balairung Penghakiman dirangkai dari tulang-tulang pucat yang menyatu tanpa sambungan.",
     "Ia sering pergi tanpa memberi tahu tujuannya, dan alasannya menunda penobatan Nephtys tidak pernah ia jelaskan kepada siapa pun. Bila ia naik ke dunia manusia, ia memakai rupa seorang laki-laki tua bertubuh tinggi dengan mantel panjang."
    ],
-   "hx": 0.429,
+   "hx": 0.438,
    "c": 0.01,
    "hd": 0.2,
    "sym": "dusk",
@@ -119,7 +120,7 @@
     "Juru tulis muda yang baru dipindahkan dari tugas penuaian pada malam Nephtys lahir, dan kini kepala catatan kerajaan. Ia berdiri di meja panjang Aula Catatan dengan gulungan putusan di tangannya, di antara rak-rak tinggi dan lentera-lentera kecil yang bergerak sendiri mengikuti siapa pun yang lewat di bawahnya, sehingga tidak ada yang bisa bersembunyi di ruangan itu.",
     "Selama 319 tahun suaranya tidak pernah berubah saat membaca gulungan—hanya sekali, dan patah pada kata kelima. Dialah yang membuka kembali perkara yang sudah ditutup empat dewa, dengan satu kalimat di kepalanya: perkara dibuka kembali atas temuan baru. Alasannya sederhana: empat dewa menutup perkara seorang ratu, bukan perkara seorang penuai."
    ],
-   "hx": 0.528,
+   "hx": 0.517,
    "c": 0.01,
    "hd": 0.18,
    "sym": "scroll",
@@ -136,7 +137,7 @@
     "Penuai senior dengan jubah kerja yang selalu terlalu rapi untuk jamnya. Ia menulis di udara dengan dua jari, dan hurufnya menyala sebentar lalu padam. Wajahnya sudah lama tidak berusaha menyerupai wajah manusia.",
     "Ia biasanya sudah berlutut sebelum sempat disuruh tidak usah, dan ia membawa naik gulungan perkara ke dunia manusia dalam tumpukan kecil karena Theron melarang lebih dari tujuh sekaligus. Ketika koridor Nekhara mulai bertaruh dengan jatah tugas soal siapa yang berikutnya dipanggil, ia ikut—dan ia bertaruh pada perkaranya sendiri."
    ],
-   "hx": 0.505,
+   "hx": 0.49,
    "c": 0.02,
    "hd": 0.2,
    "sym": "glyph",
@@ -153,7 +154,7 @@
     "Penuai paling senior di sisi timur Balairung, berjubah abu-abu tua, berdiri di barisan terdepan dari empat puluh dua penuai yang menggugat kursi penghakiman. Suaranya sangat sopan dan sangat jernih, sehingga seluruh ruangan selalu mendengarnya.",
     "Ia mengajukan permohonannya tiga kali, tepat pada jam yang dijadwalkan, dan kalah bukan karena argumennya melainkan karena untuk pertama kalinya dalam empat ratus tahun seseorang mengajukan pertanyaan kepada pemegang kursi dan dijawab. Pada ritus pelucutan, dialah yang terakhir berdiri dan paling lama berlutut."
    ],
-   "hx": 0.538,
+   "hx": 0.532,
    "c": 0.02,
    "hd": 0.19,
    "sym": "arch",
@@ -202,13 +203,14 @@
     "Anak seorang hakim, dari tujuh generasi hakim yang potretnya tergantung berbingkai kayu hitam di rumah mereka. Malam itu ayahnya ditahan oleh penguasa daerah yang tidak menyukai putusan terakhirnya, dan ia berlari menembus hujan ke kantor pengadilan untuk mengambil berkas yang bisa membuktikan ayahnya benar.",
     "Ia mati di anak tangga pengadilan sambil memeluk berkas itu. Penuai yang seharusnya menjemputnya tidak datang, maka ia menunggu sebelas tahun di anak tangga yang sama sambil menonton sidang dan menghafal perkara, karena itulah aturannya. Namanya tidak pernah tercatat di mana pun, sebab jiwa yang tidak dijemput tidak masuk ke dalam catatan mana pun."
    ],
-   "hx": 0.537,
+   "hx": 0.536,
    "of": "ravenna",
    "tag": "Marenne",
    "c": 0.01,
-   "hd": 0.19,
+   "hd": 0.165,
    "sym": "rain",
-   "lit": "img/cast/lit/marenne.webp"
+   "lit": "img/cast/lit/marenne.webp",
+   "z": 0.74
   },
   {
    "id": "celestine",
@@ -221,7 +223,7 @@
     "Anak seorang guru dari kota kecil di pesisir, bukan dari keluarga kaya—dan itu yang dipakai keluarga suaminya untuk menghinanya selama dua puluh tahun. Bertubuh kecil dan makin kurus di tahun-tahun terakhir, berambut gelap yang disanggul sederhana.",
     "Ia selalu mencium kening Isabelle tepat di batas wajah, di garis tempat yang mulus bertemu yang berkerut. Di lehernya tergantung liontin Dumaine yang turun-temurun, dengan satu pesan yang diwariskan bersamanya: jangan pernah dikilapkan."
    ],
-   "hx": 0.503,
+   "hx": 0.516,
    "c": 0.08,
    "hd": 0.19,
    "sym": "locket",
@@ -238,7 +240,7 @@
     "Ayah Isabelle, putra sulung, dan satu-satunya pemegang kewenangan menunjuk penerus. Laki-laki tinggi dengan bahu yang sedikit turun, rambut yang beruban cepat, setelan gelap, dan jas yang sering tersampir di lengan. Di jarinya cincin presiden direktur.",
     "Sopan, tenang, dan menghindari konflik sampai ia tidak bisa lagi. Ia yang merenovasi rumah untuk kursi roda, yang menetapkan Isabelle pewaris tunggal di depan dewan dengan satu kalimat—dewan bekerja untuknya—dan yang kemudian menawarkan perusahaan, uang, atau dirinya sendiri untuk berbohong di depan orang, tanpa bertanya apa pun, karena ia sudah terlambat sebelas bulan sekali dan tidak akan terlambat dua kali."
    ],
-   "hx": 0.499,
+   "hx": 0.508,
    "c": 0.01,
    "hd": 0.19,
    "sym": "banyan",
@@ -255,7 +257,7 @@
     "Putri bungsu Bastian dan penghujat paling keras di meja makan Valmont. Rambutnya disasak rapi, parfumnya manis dan berat, dan kalung mutiara tiga lapisnya tidak pernah ia lepas—perempuan berkalung mutiara yang muncul di Prolog.",
     "Dialah yang mendorong Rey menjadi pewaris, dan dialah yang berkata bahwa darah tidak bisa bohong. Gelas di tangannyalah yang retak sendiri pada malam pertama mata Isabelle berubah."
    ],
-   "hx": 0.433,
+   "hx": 0.451,
    "c": 0.03,
    "hd": 0.2,
    "sym": "pearls",
@@ -272,7 +274,7 @@
     "Tampan, terawat, bangga pada deretan sertifikat di dindingnya, dengan senyum yang tidak pernah sampai ke matanya. Ia menyita buku catatan merah Isabelle pada hari ketiga dan menyimpannya di laci mejanya.",
     "Dialah yang memerintahkan dosis obat suntik itu digandakan, bagaimanapun caranya, lalu berlindung di balik kontrak perawatan ketika akibatnya ternyata permanen. Kelumpuhan Isabelle adalah perbuatannya—dan tidak ada satu pun ilmu hitam di dunia ini yang bisa membatalkan sesuatu yang dilakukan manusia kepada manusia."
    ],
-   "hx": 0.511,
+   "hx": 0.482,
    "c": 0.01,
    "hd": 0.19,
    "sym": "syringe",
